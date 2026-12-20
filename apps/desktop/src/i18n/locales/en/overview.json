@@ -1,0 +1,20 @@
+{
+  "select": "Drag to select an area",
+  "panHint": "Drag the white frame to pan · Shift-drag to select",
+  "move": "Move",
+  "pan": "Pan viewport",
+  "zoom": "Zoom to selection",
+  "zoomHint": "Shift-drag to zoom to selection",
+  "layers": "Overview layers",
+  "recent": "Recent actions",
+  "edits": "This turn",
+  "checkpoint": "Since checkpoint",
+  "sessionHint": "Counts from session start if there’s no checkpoint",
+  "heard": "Auditioned ranges",
+  "follow": "Follow assistant",
+  "free": "Don’t follow",
+  "highlight": "Highlight edits",
+  "detach": "Separate window",
+  "toggle": "Toggle compact overview",
+  "navigate": "Project navigation"
+}

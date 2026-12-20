@@ -1,0 +1,21 @@
+{
+  "running": "Running",
+  "complete": "Completed",
+  "interrupted": "Interrupted",
+  "view": "View execution log · ",
+  "steps_one": "{{count}} step",
+  "steps_other": "{{count}} steps",
+  "estimate": "Turn estimate",
+  "io": "Primary model input / output",
+  "cached": "Cache hits",
+  "speed": "Latest generation speed (estimated)",
+  "latency": "First token / retries this turn",
+  "wait": "Waiting for this step to finish",
+  "pause": "Pause after this step",
+  "branch": "Recent branch activity · Confirmed {{completed}} · Failed {{failed}} · Unverified {{pending}}",
+  "pending": "Unverified",
+  "confirmed": "Confirmed",
+  "receipt": "View receipt",
+  "actions": "Action receipts",
+  "noReceipt": "This call has no separate receipt. Check the script and revision history."
+}

@@ -1,0 +1,17 @@
+[package]
+name = "humhum-vocal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+humhum-schema.workspace = true
+humhum-compiler.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hound.workspace = true
+sha2 = "0.10"
+ort.workspace = true
+humhum-onnx.workspace = true
+serde_yaml_ng = "0.10"
+pinyin = "0.10"

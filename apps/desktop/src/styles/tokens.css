@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Layer 3: Token Fallbacks, Domain Mappings & Semantic Layout Utilities
+   Runtime values are derived by src/design/engine.ts and applied to :root.
+   ========================================================================== */
+
+:root {
+  /* Palette & Glass Fallbacks (Liquid Night) */
+  --shell-bg: #08090e;
+  --backdrop-ambient:
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+    radial-gradient(circle at 18% 22%, rgba(76, 108, 179, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(124, 92, 176, 0.12), transparent 46%),
+    radial-gradient(circle at 50% 50%, rgba(30, 36, 52, 0.42), #07080b 86%);
+  --ambient-corner-glow:
+    radial-gradient(520px circle at 0% 100%, rgba(88, 124, 214, 0.15), transparent 68%),
+    radial-gradient(520px circle at 100% 100%, rgba(142, 108, 214, 0.13), transparent 68%);
+
+  --surface-well: rgba(8, 10, 16, 0.72);
+  --surface-well-solid: #0a0c12;
+  --surface-hover: rgba(255, 255, 255, 0.075);
+  --surface-active: rgba(99, 102, 241, 0.14);
+
+  --panel-bg: linear-gradient(180deg, rgba(24, 27, 36, 0.66) 0%, rgba(15, 17, 23, 0.75) 100%);
+  --panel-bg-solid: #101219;
+  --panel-blur: 22px;
+  --panel-saturate: 145%;
+  --panel-border: rgba(255, 255, 255, 0.085);
+  --panel-border-strong: rgba(255, 255, 255, 0.14);
+  --panel-rim: inset 0 1px 0 0 rgba(255, 255, 255, 0.11);
+  --panel-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.55);
+
+  --inner-card-bg: rgba(255, 255, 255, 0.032);
+  --inner-card-hover-bg: rgba(255, 255, 255, 0.056);
+  --inner-card-active-bg: rgba(99, 102, 241, 0.08);
+  --inner-card-border: rgba(255, 255, 255, 0.055);
+  --inner-card-hover-border: rgba(255, 255, 255, 0.13);
+  --inner-card-active-ring: rgba(99, 102, 241, 0.44);
+
+  --popover-bg: rgba(20, 23, 32, 0.97);
+  --modal-bg: rgba(22, 25, 35, 0.94);
+  --scrim-bg: rgba(4, 5, 9, 0.56);
+  --shadow-popover: 0 12px 32px -6px rgba(0, 0, 0, 0.50), 0 4px 12px -2px rgba(0, 0, 0, 0.34);
+  --shadow-window: 0 22px 52px -10px rgba(0, 0, 0, 0.58), 0 8px 20px -4px rgba(0, 0, 0, 0.34);
+  --shadow-window-active: 0 26px 60px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(99, 102, 241, 0.34);
+
+  --ghost-hover-bg: rgba(255, 255, 255, 0.065);
+  --soft-bg: rgba(255, 255, 255, 0.055);
+  --soft-hover-bg: rgba(255, 255, 255, 0.11);
+  --soft-border: rgba(255, 255, 255, 0.085);
+  --pill-group-bg: rgba(8, 10, 16, 0.65);
+
+  /* Text Hierarchy */
+  --text-1: #e4e7f0;
+  --text-2: #a9b1c4;
+  --text-3: #838ca2;
+  --text-4: #5a6278;
+  --agent-text-1: #e4e7f0;
+  --agent-text-2: #a9b1c4;
+  --agent-text-3: #838ca2;
+  --agent-text-4: #5a6278;
+
+  /* Accent, Secondary & AI Families */
+  --accent: #6e73f7;
+  --accent-hover: #8387fa;
+  --accent-pressed: #5b60e0;
+  --accent-fg: #ffffff;
+  --accent-tint-1: rgba(110, 115, 247, 0.08);
+  --accent-tint-2: rgba(110, 115, 247, 0.15);
+  --accent-tint-3: rgba(110, 115, 247, 0.24);
+  --accent-tint-4: rgba(110, 115, 247, 0.34);
+  --accent-border: rgba(110, 115, 247, 0.42);
+  --accent-glow: rgba(110, 115, 247, 0.42);
+  --cta-gradient: linear-gradient(135deg, #6e73f7, #565bd9);
+  --cta-shadow: 0 2px 14px rgba(110, 115, 247, 0.40);
+
+  --secondary: #a27bf5;
+  --secondary-tint: rgba(162, 123, 245, 0.16);
+  --secondary-border: rgba(162, 123, 245, 0.38);
+
+  --ai-accent: #5db8f5;
+  --ai-tint: rgba(93, 184, 245, 0.14);
+  --ai-border: rgba(93, 184, 245, 0.38);
+  --ai-glow: rgba(93, 184, 245, 0.32);
+
+  /* Signal Tokens */
+  --sig-rec: #f06060;
+  --sig-rec-tint: rgba(240, 96, 96, 0.18);
+  --sig-rec-border: rgba(240, 96, 96, 0.42);
+  --sig-rec-glow: rgba(240, 96, 96, 0.36);
+  --sig-rec-fg: #ffffff;
+
+  --sig-solo: #eab349;
+  --sig-solo-tint: rgba(234, 179, 73, 0.18);
+  --sig-solo-border: rgba(234, 179, 73, 0.42);
+  --sig-solo-glow: rgba(234, 179, 73, 0.36);
+  --sig-solo-fg: #1c1506;
+
+  --sig-mute: #7c8cb8;
+  --sig-mute-tint: rgba(124, 140, 184, 0.22);
+  --sig-mute-border: rgba(124, 140, 184, 0.44);
+  --sig-mute-glow: rgba(124, 140, 184, 0.32);
+  --sig-mute-fg: #ffffff;
+
+  --sig-arm: #f09449;
+  --sig-arm-tint: rgba(240, 148, 73, 0.18);
+  --sig-arm-border: rgba(240, 148, 73, 0.42);
+  --sig-arm-glow: rgba(240, 148, 73, 0.36);
+  --sig-arm-fg: #1b0e04;
+
+  --sig-run: #45c79a;
+  --sig-run-tint: rgba(69, 199, 154, 0.18);
+  --sig-run-border: rgba(69, 199, 154, 0.42);
+  --sig-run-glow: rgba(69, 199, 154, 0.36);
+  --sig-run-fg: #051811;
+
+  --sig-warn: #eab349;
+  --sig-warn-tint: rgba(234, 179, 73, 0.18);
+  --sig-warn-border: rgba(234, 179, 73, 0.42);
+  --sig-warn-glow: rgba(234, 179, 73, 0.36);
+  --sig-warn-fg: #1c1506;
+
+  --sig-danger: #ef5864;
+  --sig-danger-tint: rgba(239, 88, 100, 0.18);
+  --sig-danger-border: rgba(239, 88, 100, 0.42);
+  --sig-danger-glow: rgba(239, 88, 100, 0.36);
+  --sig-danger-fg: #ffffff;
+
+  /* Composer Optical Tokens */
+  --composer-bg: linear-gradient(180deg, rgba(20, 23, 31, 0.68) 0%, rgba(14, 16, 22, 0.80) 100%);
+  --composer-border: rgba(255, 255, 255, 0.075);
+  --composer-focus-border: rgba(138, 174, 255, 0.30);
+  --composer-focus-border-peak: rgba(154, 188, 255, 0.52);
+  --composer-focus-shadow: 0 0 0 1px rgba(138, 174, 255, 0.10), 0 4px 18px -6px rgba(86, 126, 224, 0.14);
+  --composer-focus-shadow-peak: 0 0 0 1px rgba(154, 188, 255, 0.24), 0 6px 26px -4px rgba(86, 126, 224, 0.28);
+  --composer-refraction-bg: linear-gradient(90deg, transparent 0%, rgba(125, 168, 255, 0.18) 28%, rgba(205, 222, 255, 0.28) 50%, rgba(168, 138, 245, 0.18) 72%, transparent 100%);
+  --composer-glow-overlay: radial-gradient(280px circle at 10% 100%, rgba(96, 142, 240, 0.06), transparent 72%), radial-gradient(280px circle at 90% 100%, rgba(158, 116, 232, 0.05), transparent 72%);
+  --composer-blur: 18px;
+
+  /* Canvas Grid & Meter Tokens */
+  --grid-bar: rgba(255, 255, 255, 0.09);
+  --grid-beat: rgba(255, 255, 255, 0.04);
+  --grid-sub: rgba(255, 255, 255, 0.02);
+  --piano-white-row: rgba(255, 255, 255, 0.032);
+  --piano-black-row: rgba(0, 0, 0, 0.34);
+  --piano-white-key: #272c38;
+  --piano-black-key: #10131b;
+  --piano-white-key-fg: #d6dce8;
+  --piano-black-key-fg: #9aa4b8;
+  --piano-scale-highlight: rgba(110, 115, 247, 0.095);
+  --playhead-color: #7c85ff;
+  --playhead-glow: rgba(124, 133, 255, 0.85);
+
+  --meter-low: #45c79a;
+  --meter-mid: #4eb9ee;
+  --meter-high: #7c85ff;
+  --meter-hot: #eab349;
+  --meter-clip: #ef5864;
+  --meter-track: rgba(255, 255, 255, 0.07);
+
+  --slider-track: rgba(255, 255, 255, 0.11);
+  --slider-thumb-bg: #dce5ff;
+  --slider-thumb-border: #6e73f7;
+  --slider-thumb-glow: rgba(110, 115, 247, 0.52);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.13);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.26);
+
+  /* Geometry & Spacing Fallbacks */
+  --space-unit: 4px;
+  --space-0_5: 2px;
+  --space-1: 4px;
+  --space-1_5: 6px;
+  --space-2: 8px;
+  --space-2_5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --island-gap: 6px;
+  --shell-pad: 6px;
+
+  --radius-island: 14px;
+  --radius-inner: 10px;
+  --radius-composer: 14px;
+  --radius-ctl-sm: 7px;
+  --radius-ctl-md: 8px;
+  --radius-ctl-lg: 10px;
+  --radius-agent-ctl: 10px;
+  --radius-data: 4px;
+  --radius-pill: 9999px;
+
+  --ctl-daw-xs: 20px;
+  --ctl-daw-sm: 24px;
+  --ctl-daw-md: 28px;
+  --ctl-daw-lg: 32px;
+  --bar-height: 38px;
+  --bar-ctl-h: 26px;
+  --bar-module-gap: 10px;
+  --bar-item-gap: 4px;
+  --ctl-agent-xs: 24px;
+  --ctl-agent-sm: 28px;
+  --ctl-agent-md: 32px;
+  --ctl-agent-lg: 40px;
+
+  --border-hairline: 1px;
+  --border-focus: 1.5px;
+
+  /* Fixed Fader, Knob & Module Dimensions */
+  --fader-v-w: 18px;
+  --fader-v-h: 112px;
+  --meter-strip-w: 12px;
+  --meter-master-w: 14px;
+  --slider-h-track: 4px;
+  --slider-h-hit: 16px;
+  --slider-h-min: 44px;
+  --slider-h-sm: 64px;
+  --slider-h-md: 84px;
+  --slider-h-lg: 136px;
+  --knob-sm: 24px;
+  --knob-md: 28px;
+  --knob-lg: 36px;
+  --mixer-strip-w: 108px;
+  --mixer-strip-h: 268px;
+  --mixer-master-w: 118px;
+  --mixer-rack-w: 348px;
+  --mixer-rack-min-w: 288px;
+  --dsp-curve-h: 88px;
+  --dsp-cell-min-w: 124px;
+
+  /* Typography Fallbacks */
+  --font-ui: "Inter Variable", "Inter", "Noto Sans SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-daw-2xs: 10px;
+  --fs-daw-xs: 11px;
+  --fs-daw-sm: 12px;
+  --fs-daw-md: 13px;
+  --fs-daw-lg: 14px;
+  --fs-mono: 11px;
+  --fs-agent-xs: 11px;
+  --fs-agent-sm: 13px;
+  --fs-agent-body: 14px;
+  --fs-agent-h3: 17px;
+  --fs-agent-h2: 20px;
+  --fs-agent-h1: 24px;
+  --fs-agent-code: 12.5px;
+
+  --lh-daw-single: 1;
+  --lh-daw-multi: 1.35;
+  --lh-agent-body: 1.7;
+  --lh-agent-code: 1.55;
+  --measure-agent: 960px;
+
+  --fw-regular: 375;
+  --fw-medium: 475;
+  --fw-semi: 575;
+  --fw-bold: 675;
+
+  /* Motion Fallbacks */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --spring-daw: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-agent: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-direct: 0ms;
+  --dur-feedback: 110ms;
+  --dur-toggle: 150ms;
+  --dur-reveal: 180ms;
+  --dur-layout: 280ms;
+  --dur-narrative: 263ms;
+  --dur-ambient: 550ms;
+  --dur-breathe: 5000ms;
+
+  /* User Override Slots & Semantic Aliases */
+  --ov-timeline-bg: initial;
+  --ov-pianoroll-bg: initial;
+  --ov-agent-bg: initial;
+  --ov-playhead: initial;
+
+  --timeline-surface: var(--ov-timeline-bg, var(--panel-bg));
+  --pianoroll-surface: var(--ov-pianoroll-bg, var(--panel-bg-solid));
+  --agent-surface: var(--ov-agent-bg, var(--panel-bg));
+  --playhead-resolved: var(--ov-playhead, var(--playhead-color));
+
+  /* Default Domain Aliases (DAW baseline) */
+  --domain-text-1: var(--text-1);
+  --domain-text-2: var(--text-2);
+  --domain-text-3: var(--text-3);
+  --domain-text-4: var(--text-4);
+  --domain-fs-xs: var(--fs-daw-xs);
+  --domain-fs-sm: var(--fs-daw-sm);
+  --domain-fs-md: var(--fs-daw-md);
+  --domain-fs-lg: var(--fs-daw-lg);
+  --domain-lh: var(--lh-daw-multi);
+  --domain-ctl-sm: var(--ctl-daw-sm);
+  --domain-ctl-md: var(--ctl-daw-md);
+  --domain-ctl-lg: var(--ctl-daw-lg);
+  --domain-radius-ctl: var(--radius-ctl-md);
+  --domain-spring: var(--spring-daw);
+}
+
+[data-domain="daw"] {
+  --domain-text-1: var(--text-1);
+  --domain-text-2: var(--text-2);
+  --domain-text-3: var(--text-3);
+  --domain-text-4: var(--text-4);
+  --domain-fs-xs: var(--fs-daw-xs);
+  --domain-fs-sm: var(--fs-daw-sm);
+  --domain-fs-md: var(--fs-daw-md);
+  --domain-fs-lg: var(--fs-daw-lg);
+  --domain-lh: var(--lh-daw-multi);
+  --domain-ctl-sm: var(--ctl-daw-sm);
+  --domain-ctl-md: var(--ctl-daw-md);
+  --domain-ctl-lg: var(--ctl-daw-lg);
+  --domain-radius-ctl: var(--radius-ctl-md);
+  --domain-spring: var(--spring-daw);
+}
+
+[data-domain="agent"] {
+  --domain-text-1: var(--agent-text-1);
+  --domain-text-2: var(--agent-text-2);
+  --domain-text-3: var(--agent-text-3);
+  --domain-text-4: var(--agent-text-4);
+  --domain-fs-xs: var(--fs-agent-xs);
+  --domain-fs-sm: var(--fs-agent-sm);
+  --domain-fs-md: var(--fs-agent-body);
+  --domain-fs-lg: var(--fs-agent-h3);
+  --domain-lh: var(--lh-agent-body);
+  --domain-ctl-sm: var(--ctl-agent-xs);
+  --domain-ctl-md: var(--ctl-agent-sm);
+  --domain-ctl-lg: var(--ctl-agent-md);
+  --domain-radius-ctl: var(--radius-agent-ctl);
+  --domain-spring: var(--spring-agent);
+}
+
+/* ==========================================================================
+   Semantic Layout & Typography Utilities (Zero TSX Presentational Inline Styles)
+   ========================================================================== */
+.ui-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.ui-row-tight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.ui-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.ui-row-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1_5) var(--space-2);
+}
+.ui-row-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.ui-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.ui-col-tight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.ui-col-lg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.ui-flex-1 { flex: 1; min-width: 0; }
+.ui-min-w-0 { min-width: 0; }
+.ui-shrink-0 { flex-shrink: 0; }
+.ui-ml-auto { margin-left: auto; }
+.ui-mt-1 { margin-top: var(--space-1); }
+.ui-mt-2 { margin-top: var(--space-2); }
+.ui-mb-1 { margin-bottom: var(--space-1); }
+.ui-mb-2 { margin-bottom: var(--space-2); }
+.ui-p-2 { padding: var(--space-2); }
+.ui-p-3 { padding: var(--space-3); }
+.ui-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-break-anywhere {
+  overflow-wrap: anywhere;
+}
+.ui-text-1 { color: var(--domain-text-1); }
+.ui-text-2 { color: var(--domain-text-2); }
+.ui-text-3 { color: var(--domain-text-3); }
+.ui-text-4 { color: var(--domain-text-4); }
+.ui-text-accent { color: var(--accent); }
+.ui-text-ai { color: var(--ai-accent); }
+.ui-text-warn { color: var(--sig-warn); }
+.ui-text-danger { color: var(--sig-danger); }
+.ui-text-run { color: var(--sig-run); }
+.ui-fs-2xs { font-size: var(--fs-daw-2xs); }
+.ui-fs-xs { font-size: var(--fs-daw-xs); }
+.ui-fs-sm { font-size: var(--fs-daw-sm); }
+.ui-fs-md { font-size: var(--fs-daw-md); }
+.ui-fs-lg { font-size: var(--fs-daw-lg); }
+.ui-fw-medium { font-weight: var(--fw-medium); }
+.ui-fw-semi { font-weight: var(--fw-semi); }
+.ui-fw-bold { font-weight: var(--fw-bold); }
+.ui-w-full { width: 100%; }
+.ui-m-0 { margin: 0; }
+.ui-pre-wrap { white-space: pre-wrap; }
+.ui-scroll-y { overflow-y: auto; min-height: 0; }

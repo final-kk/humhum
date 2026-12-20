@@ -1,0 +1,19 @@
+{
+  "open": "正在打开工程",
+  "read": "读取工程文件",
+  "history": "恢复工程版本历史",
+  "wait": "等待音频引擎",
+  "plugins": "准备插件",
+  "compile": "编译播放计划",
+  "media": "准备音频素材",
+  "switch": "切换工程并更新界面",
+  "engine": "启动音频引擎",
+  "activate": "启动音频引擎并更新界面",
+  "start": "正在启动 humhum",
+  "step": "步骤 {{step}} / 5",
+  "revisions": "个版本",
+  "pluginUnits": "个插件",
+  "work": "已处理 {{completed}} / {{total}} {{unit}}",
+  "elapsed": "已用 {{seconds}} 秒",
+  "waitHint": "正在等待音频引擎或插件初始化响应，仍可通过顶部窗口栏最小化或关闭窗口。"
+}

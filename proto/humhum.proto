@@ -1,0 +1,421 @@
+syntax = "proto3";
+
+package humhum.v1;
+
+service HumhumService {
+  rpc GetDaemonInfo(Empty) returns (DaemonInfo);
+  rpc ListAudioDevices(DeviceRequest) returns (DeviceReply);
+  rpc ControlRecording(MediaRequest) returns (RecordingReply);
+  rpc GetProjectState(Empty) returns (ProjectStateResponse);
+  rpc GetAgentStatus(Empty) returns (AgentStatus);
+  rpc GetClipWaveforms(WaveformRequest) returns (WaveformReply);
+  rpc InspectAudioMedia(MediaRequest) returns (JsonReply);
+  rpc FreezeTrack(MediaRequest) returns (JsonReply);
+  rpc AutomationGesture(MediaRequest) returns (JsonReply);
+  rpc RecoverAudioAsset(MediaRequest) returns (JsonReply);
+  rpc GetWorkspace(Empty) returns (JsonReply);
+  rpc UpdateProjectSettings(MediaRequest) returns (JsonReply);
+  rpc CloseProject(Empty) returns (JsonReply);
+  rpc NewProject(ProjectNameRequest) returns (ProjectStateResponse);
+  rpc ImportMedia(MediaRequest) returns (CommandReply);
+  rpc PreviewCommand(CommandRequest) returns (CommandPreview);
+  rpc ExecuteCommand(CommandRequest) returns (CommandReply);
+  rpc Undo(Empty) returns (CommandReply);
+  rpc Redo(Empty) returns (CommandReply);
+  rpc ManageBranch(BranchRequest) returns (BranchReply);
+  rpc ProjectHistory(MediaRequest) returns (JsonReply);
+  rpc FlushProjectSaves(Empty) returns (JsonReply);
+  rpc SaveProject(SaveProjectRequest) returns (StatusReply);
+  rpc LoadProject(FilePathRequest) returns (ProjectStateResponse);
+  rpc LoadProjectWithProgress(FilePathRequest) returns (stream ProjectLoadUpdate);
+  rpc ListProfiles(Empty) returns (ProfilesReply);
+  rpc ControlTransport(TransportRequest) returns (TransportReply);
+  rpc ControlPhraseAudition(TransportRequest) returns (PhraseAuditionReply);
+  rpc SetLiveParam(MediaRequest) returns (StatusReply);
+  rpc ControlJam(TransportRequest) returns (JsonReply);
+  rpc AuditionRange(MediaRequest) returns (AudioPreviewReply);
+  rpc RenderAndAnalyze(RenderRequest) returns (RenderReply);
+  rpc ProposalOperation(MediaRequest) returns (JsonReply);
+  rpc DawProjectOperation(MediaRequest) returns (JsonReply);
+  rpc VocalOperation(MediaRequest) returns (VocalReply);
+  rpc ExportAudio(MediaRequest) returns (ExportReply);
+  rpc ExportMidi(MediaRequest) returns (ExportReply);
+  rpc QueryProject(MediaRequest) returns (JsonReply);
+  rpc ProjectReceipt(MediaRequest) returns (JsonReply);
+  rpc PlanEdits(MediaRequest) returns (EditPlanReply);
+  rpc CommitEditReceipt(CommandRequest) returns (CommandPreview);
+  rpc SubscribeState(Empty) returns (stream StateUpdateEvent);
+  rpc SubscribeTelemetry(Empty) returns (stream TelemetryFrame);
+  rpc InspectVst3Module(FilePathRequest) returns (Vst3PluginsReply);
+  rpc ScanVst3Plugins(ScanVst3Request) returns (Vst3PluginsReply);
+  rpc StartVst3Scan(ScanVst3Request) returns (Vst3ScanProgressReply);
+  rpc GetActiveVst3Scan(Empty) returns (Vst3ScanProgressReply);
+  rpc GetVst3Scan(Vst3ScanJobRequest) returns (Vst3ScanProgressReply);
+  rpc CancelVst3Scan(Vst3ScanJobRequest) returns (Vst3ScanProgressReply);
+  rpc ListVst3Plugins(Empty) returns (Vst3PluginsReply);
+  rpc OpenVst3Editor(Vst3InstanceRequest) returns (StatusReply);
+  rpc CloseVst3Editor(Vst3InstanceRequest) returns (StatusReply);
+  rpc SyncVst3State(Vst3InstanceRequest) returns (CommandReply);
+  rpc ListVst3Parameters(Vst3InstanceRequest) returns (Vst3ParamsReply);
+  rpc SetVst3Parameter(SetVst3ParamRequest) returns (SetVst3ParamReply);
+  rpc GetSettings(Empty) returns (SettingsReply);
+  rpc UpdateSettings(SettingsRequest) returns (SettingsReply);
+  rpc SwitchConfigDir(ConfigDirRequest) returns (ConfigMigrationReply);
+  rpc ListAdapterCapabilities(Vst3AdapterRequest) returns (Vst3AdapterReply);
+  rpc DescribeAdapterCapability(Vst3AdapterRequest) returns (Vst3AdapterReply);
+  rpc CallAdapterCapability(Vst3AdapterRequest) returns (Vst3AdapterReply);
+  rpc SearchInstruments(Vst3AdapterRequest) returns (Vst3AdapterReply);
+  rpc ProbeInstrument(Vst3AdapterRequest) returns (Vst3AdapterReply);
+  rpc SearchKnowledge(KnowledgeRequest) returns (KnowledgeReply);
+  rpc ManageKnowledge(KnowledgeRequest) returns (KnowledgeReply);
+  rpc LoadInstrument(Vst3AdapterRequest) returns (Vst3AdapterReply);
+}
+
+message VocalReply {
+  string result_json = 1;
+  bytes audio = 2;
+}
+
+message AudioPreviewReply {
+  string result_json = 1;
+  bytes wav = 2;
+}
+
+message Empty {}
+
+message DaemonInfo {
+  string version = 1;
+  uint32 pid = 2;
+  string addr = 3;
+  string audio_device = 4;
+  bool headless = 5;
+  uint32 sample_rate = 6;
+  uint32 buffer_frames = 7;
+  repeated string skipped_plugins = 8;
+  string data_root = 9;
+  string app_root = 10;
+}
+
+message DeviceRequest {
+  string backend_json = 1;
+}
+
+message DeviceReply {
+  string catalog_json = 1;
+}
+
+message RecordingReply {
+  string status_json = 1;
+}
+
+message ProjectStateResponse {
+  uint64 revision = 1;
+  string active_branch = 2;
+  repeated string branches = 3;
+  string state_json = 4;
+  bool can_undo = 5;
+  bool can_redo = 6;
+  uint64 pdc_samples = 7;
+  ProjectVersion project_version = 8;
+  string track_issues_json = 9;
+}
+
+message ProjectLoadUpdate {
+  oneof update {
+    string progress_json = 1;
+    ProjectStateResponse project = 2;
+  }
+}
+
+message ProjectVersion {
+  string session_id = 1;
+  string branch = 2;
+  uint64 revision = 3;
+  uint64 sequence = 4;
+  string head_commit = 5;
+}
+
+message AgentStatus {
+  ProjectVersion version = 1;
+  bool playing = 2;
+  bool loop_enabled = 3;
+  double beat = 4;
+  uint64 transport_generation = 5;
+  bool metronome_enabled = 6;
+}
+
+message WaveformRequest {
+  repeated string clip_ids = 1;
+  uint32 bins = 2;
+}
+
+message WaveformClip {
+  string clip_id = 1;
+  repeated float peaks = 2;
+}
+
+message WaveformReply {
+  repeated WaveformClip clips = 1;
+}
+
+message CommandRequest {
+  string command_json = 1;
+  ProjectVersion expected_version = 2;
+  string call_id = 3;
+  // Only PreviewCommand consumes this flag. Other clients keep their concise receipts.
+  bool approval_review = 4;
+}
+
+message EditPlanReply {
+  ProjectVersion project_version = 1;
+  string plan_json = 2;
+}
+
+message CommandPreview {
+  ProjectVersion project_version = 1;
+  string diff_json = 2;
+  string review_json = 3;
+}
+
+message CommandReply {
+  uint64 revision = 1;
+  string active_branch = 2;
+  repeated string branches = 3;
+  string diff_json = 4;
+  string state_json = 5;
+  bool can_undo = 6;
+  bool can_redo = 7;
+  uint64 pdc_samples = 8;
+  ProjectVersion project_version = 9;
+  repeated string warnings = 10;
+  string track_issues_json = 11;
+  string state_patch_json = 12;
+}
+
+message BranchRequest {
+  string branch_command_json = 1;
+}
+
+message BranchReply {
+  uint64 revision = 1;
+  string active_branch = 2;
+  repeated string branches = 3;
+  string diff_json = 4;
+  string state_json = 5;
+  bool can_undo = 6;
+  bool can_redo = 7;
+  uint64 pdc_samples = 8;
+  ProjectVersion project_version = 9;
+  string track_issues_json = 10;
+  string state_patch_json = 11;
+}
+
+message FilePathRequest {
+  string file_path = 1;
+}
+
+message SaveProjectRequest {
+  string file_path = 1;
+  bool exclude_sessions = 2;
+  bool include_exports = 3;
+}
+
+message ProjectNameRequest {
+  string name = 1;
+  optional string directory = 2;
+}
+
+message MediaRequest {
+  string request_json = 1;
+  ProjectVersion expected_version = 2;
+  string call_id = 3;
+}
+
+message StatusReply {
+  bool ok = 1;
+  string message = 2;
+}
+
+message ProfilesReply {
+  string profiles_json = 1;
+}
+
+message TransportRequest {
+  string transport_command_json = 1;
+}
+
+message TransportReply {
+  bool is_playing = 1;
+  double playhead_beat = 2;
+  bool loop_enabled = 3;
+  bool metronome_enabled = 4;
+  ProjectVersion committed_version = 5;
+  repeated string recorded_clip_ids = 6;
+  bool recording_ended = 7;
+}
+
+message PhraseAuditionReply {
+  uint32 duration_ms = 1;
+}
+
+message RenderRequest {
+  bool has_range = 1;
+  double start_beat = 2;
+  double end_beat = 3;
+  string output_wav_path = 4;
+  string stems_directory = 5;
+  repeated string stem_track_ids = 6;
+  string audition_id = 7;
+  uint64 audition_max_pcm_bytes = 8;
+  RenderExcerpt excerpt = 9;
+  string history_target_json = 10;
+  string audition_source_json = 11;
+  string windows_json = 12;
+  bool preroll = 13;
+  // Native host scratch for listening, analysis assets or Lab evidence.
+  // Ordinary requests accept a single WAV filename and publish a project batch.
+  bool host_scratch = 14;
+}
+
+message RenderExcerpt {
+  ProjectVersion expected_version = 1;
+  optional string preview_command_json = 2;
+  // Only for read-only alternatives rendered from one immutable source commit.
+  bool use_candidate_base = 3;
+}
+
+message RenderReply {
+  string telemetry_json = 1;
+  string wav_path = 2;
+  uint64 render_ms = 3;
+  ProjectVersion version = 4;
+  string commit_hash = 5;
+  // Candidate proposal excerpts use their own tempo map when this is true.
+  bool excerpt_tempo_changed = 6;
+  string analysis_json = 7;
+}
+
+message ExportReply {
+  string result_json = 1;
+}
+
+message JsonReply {
+  string result_json = 1;
+}
+
+message StateUpdateEvent {
+  uint64 revision = 1;
+  string active_branch = 2;
+  repeated string branches = 3;
+  string diff_json = 4;
+  string state_json = 5;
+  bool can_undo = 6;
+  bool can_redo = 7;
+  uint64 pdc_samples = 8;
+  string summary = 9;
+  ProjectVersion project_version = 10;
+  string call_id = 11;
+  string track_issues_json = 12;
+  string state_patch_json = 13;
+}
+
+message TrackMeter {
+  string track_id = 1;
+  float peak_l = 2;
+  float peak_r = 3;
+  float rms_l = 4;
+  float rms_r = 5;
+  float lufs_m = 6;
+  float gain_reduction_db = 7;
+}
+
+message TelemetryFrame {
+  double playhead_beat = 1;
+  double playhead_sec = 2;
+  bool is_playing = 3;
+  bool loop_enabled = 4;
+  float master_peak_l = 5;
+  float master_peak_r = 6;
+  float master_rms_l = 7;
+  float master_rms_r = 8;
+  float master_lufs_m = 9;
+  float stereo_correlation = 10;
+  float cpu_load = 11;
+  uint64 xrun_count = 12;
+  repeated float fft_bands_db = 13;
+  repeated TrackMeter tracks = 14;
+  repeated float stereo_scope_lr = 15;
+  bool metronome_enabled = 16;
+}
+
+message ScanVst3Request {
+  repeated string search_paths = 1;
+  bool force = 2;
+  repeated string refresh_installations = 3;
+}
+
+message Vst3PluginsReply {
+  string plugins_json = 1;
+  string adapter_diagnostics_json = 2;
+  string scan_failures_json = 3;
+}
+
+message Vst3ScanJobRequest {
+  string id = 1;
+  optional string installation_id = 2;
+}
+
+message Vst3ScanProgressReply {
+  string progress_json = 1;
+}
+
+message KnowledgeRequest { string request_json = 1; }
+message KnowledgeReply { string reply_json = 1; }
+
+message Vst3AdapterRequest {
+  string request_json = 1;
+}
+
+message Vst3AdapterReply {
+  string reply_json = 1;
+}
+
+message Vst3InstanceRequest {
+  string instance_id = 1;
+  optional uint32 param_id = 2;
+}
+
+message Vst3ParamsReply {
+  string params_json = 1;
+}
+
+message SetVst3ParamRequest {
+  string instance_id = 1;
+  uint32 param_index = 2;
+  float normalized_value = 3;
+  optional uint32 param_id = 4;
+  optional string changes_json = 5;
+}
+
+message SetVst3ParamReply {
+  bool ok = 1;
+  string message = 2;
+  string observed_parameter_json = 3;
+  ProjectVersion committed_version = 4;
+}
+
+message SettingsRequest {
+  string settings_json = 1;
+}
+
+message SettingsReply {
+  string snapshot_json = 1;
+}
+
+message ConfigDirRequest {
+  string new_dir = 1;
+}
+
+message ConfigMigrationReply {
+  string report_json = 1;
+}

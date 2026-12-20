@@ -1,0 +1,11 @@
+{
+  "saved": "Network settings saved.",
+  "title": "Network & proxy",
+  "appliesTo": "Models, search and HTTP requests",
+  "mode": "Proxy mode",
+  "system": "System proxy",
+  "direct": "Direct",
+  "address": "Proxy address",
+  "bypass": "Hostnames to bypass",
+  "save": "Save network settings"
+}

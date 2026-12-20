@@ -1,0 +1,20 @@
+{
+  "select": "拖动框选区域",
+  "panHint": "拖动白框平移 · Shift 框选",
+  "move": "移动",
+  "pan": "移动视口",
+  "zoom": "框选缩放",
+  "zoomHint": "框选缩放 · Shift 拖动",
+  "layers": "概览图层",
+  "recent": "最近操作",
+  "edits": "本轮修改",
+  "checkpoint": "检查点后",
+  "sessionHint": "未创建检查点时从会话开始统计",
+  "heard": "已听区间",
+  "follow": "跟随助手",
+  "free": "不跟随",
+  "highlight": "高亮修改",
+  "detach": "独立窗口",
+  "toggle": "切换紧凑概览",
+  "navigate": "全曲导航"
+}

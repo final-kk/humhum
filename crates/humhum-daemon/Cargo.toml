@@ -1,0 +1,44 @@
+[package]
+name = "humhum-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+humhum-paths.workspace = true
+dirs = "7"
+semver = "1"
+sha2 = "0.10"
+axum.workspace = true
+base64.workspace = true
+clap.workspace = true
+humhum-api.workspace = true
+humhum-edit.workspace = true
+humhum-audio.workspace = true
+humhum-dsp.workspace = true
+humhum-compiler.workspace = true
+humhum-schema.workspace = true
+humhum-music.workspace = true
+humhum-knowledge.workspace = true
+humhum-state.workspace = true
+humhum-vocal = { path = "../humhum-vocal" }
+hound.workspace = true
+humhum-worker-ipc.workspace = true
+midly = { version = "0.5.3", default-features = false, features = ["std"] }
+roxmltree = "0.21"
+serde.workspace = true
+serde_json.workspace = true
+tempfile = "3"
+thiserror.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+toml.workspace = true
+tonic.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+zip = { version = "7.4", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+jsonschema = { version = "0.37", default-features = false }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_System_SystemInformation"] }

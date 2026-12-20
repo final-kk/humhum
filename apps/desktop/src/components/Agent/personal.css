@@ -1,0 +1,62 @@
+.float-win:has(.personal-tools) {
+  height: min(680px, 84vh);
+  width: min(740px, 92vw);
+}
+.personal-tools {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+  padding: 16px;
+}
+.personal-body {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  padding-right: 8px;
+}
+.personal-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.personal-row > span {
+  white-space: nowrap;
+}
+.personal :is(article, section, details) {
+  border-top: 1px solid var(--panel-border);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.personal {
+  font-size: var(--fs-daw-md);
+  overflow-wrap: anywhere;
+}
+.personal .input-box {
+  width: 100%;
+  box-sizing: border-box;
+}
+.personal textarea.input-box {
+  min-height: 84px;
+  resize: vertical;
+}
+.personal .personal-date {
+  width: auto;
+  color-scheme: dark;
+}
+.personal p {
+  white-space: pre-wrap;
+  line-height: var(--lh-daw-multi);
+}
+.personal summary {
+  cursor: pointer;
+}
+.personal small {
+  font-size: var(--fs-daw-sm);
+  color: var(--text-2);
+}
+.personal [role="alert"] {
+  color: var(--sig-danger);
+}

@@ -1,0 +1,15 @@
+{
+  "clip": "{{track}} · {{type}}「{{name}}」",
+  "drums": "鼓步进器",
+  "variants": "多版编配",
+  "sampler": "采样乐器",
+  "warp": "跟速与移调",
+  "transcribe": "当前选中音频片段可直接转写",
+  "midi": "当前选中 MIDI 片段已就绪",
+  "project": "当前工程可用",
+  "instrument": "当前选中采样器轨道已就绪",
+  "audio": "当前选中音频片段已就绪",
+  "noClip": "{{name}}（未选片段）",
+  "noSelection": "未选中轨道/片段",
+  "switch": "创作工具切换"
+}

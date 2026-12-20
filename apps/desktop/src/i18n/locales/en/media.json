@@ -1,0 +1,15 @@
+{
+  "invalid": "The attachment is empty or larger than 2 GiB.",
+  "attachment": "Attachment",
+  "failed": "Attachment transfer incomplete.",
+  "remove": "Remove {{name}}",
+  "duration": "{{model}} · {{seconds}} s",
+  "waveform": "Generated waveform",
+  "play": "Play generated audio",
+  "loading": "Loading",
+  "continue": "Continue this version",
+  "inserting": "Inserting",
+  "cursor": "Insert at cursor",
+  "insert": "Insert in project",
+  "inserted": "Inserted · r{{revision}} · Can undo"
+}

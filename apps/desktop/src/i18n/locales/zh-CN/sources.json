@@ -1,0 +1,19 @@
+{
+  "onDemand": "可按需读取",
+  "duration": "{{seconds}} 秒",
+  "toggle": "切换画面与音轨",
+  "audio": "音轨",
+  "video": "画面",
+  "page": "页",
+  "start": "起始秒",
+  "time": "第几秒",
+  "end": "结束秒",
+  "tile": "分区 {{tile}}",
+  "keep": "解除固定，保留原件",
+  "pinRange": "固定听辨范围，不自动发送音频",
+  "reuse": "后续请求持续携带此视图",
+  "unpin": "解除固定",
+  "pin": "固定到会话",
+  "files": "会话资料 {{total}}",
+  "pinned": " · 已固定 "
+}

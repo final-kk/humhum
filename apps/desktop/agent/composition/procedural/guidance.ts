@@ -1,0 +1,2 @@
+export const guidance =
+  'Use run_generator for repeatable passages. First create an empty MIDI clip, then supply code such as return Array.from({length:4},(_,i)=>({key:"pulse"+i,pitch:48+i,start:i,duration:0.7,velocity:80+Math.floor(random()*8)})). Include pure library helpers with include:["key"] alongside code. Source is frozen into this revision. Omit both to rerun. editComposition only bakes an existing program. Preserve human edits unless replacement is expressly intended. Inspect source before rerunning an unfamiliar generator.';

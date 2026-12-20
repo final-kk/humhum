@@ -1,0 +1,25 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { TurnBudget } from "./runtime/telemetry/limits.ts";
+test("tool batches, time and cached cost persist across mode boundaries", () => {
+  let t = 0;
+  const b = new TurnBudget({ steps: 2 }, () => t);
+  b.batch(4);
+  b.batch(0);
+  assert.equal(b.reason(), undefined);
+  b.batch(1);
+  assert.equal(b.status().calls, 5);
+  assert.match(b.reason()!, /步数/);
+  const c = new TurnBudget({ minutes: 1, cost: 1, inputRate: 2, cacheRate: 0, outputRate: 4 }, () => t);
+  c.charge({ inputTokens: 500000, inputTokenDetails: { cacheReadTokens: 450000 }, outputTokens: 50000 });
+  assert.equal(c.status().cost, 0.3);
+  assert.equal(c.reason(), undefined);
+  c.charge({ inputTokens: 350000, outputTokens: 0 });
+  assert.match(c.reason()!, /费用/);
+  t = 60000;
+  assert.match(c.reason()!, /时间/);
+  const d = new TurnBudget();
+  for (let i = 0; i < 3; i++) d.observe("get_clip", { id: 1 }, "abc", undefined, true);
+  assert.match(d.warning!, /重复查询/);
+  assert.equal(d.reason(), undefined);
+});

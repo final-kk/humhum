@@ -1,0 +1,47 @@
+[package]
+name = "humhum-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "humhum_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+humhum-paths.workspace = true
+base64 = "0.22"
+hound.workspace = true
+symphonia = { version = "0.5", default-features = false, features = ["mp3"] }
+humhum-api.workspace = true
+humhum-compiler.workspace = true
+humhum-edit.workspace = true
+humhum-music.workspace = true
+humhum-dsp.workspace = true
+humhum-vocal = { path = "../../../crates/humhum-vocal" }
+tempfile = "3"
+humhum-mcp = { path = "../../../crates/humhum-mcp" }
+humhum-schema.workspace = true
+humhum-state.workspace = true
+humhum-daemon.workspace = true
+humhum-lab.workspace = true
+humhum-worker-ipc.workspace = true
+schemars.workspace = true
+sha2 = "0.10"
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog = "2"
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+windows-sys = { workspace = true, features = ["Win32_System_Diagnostics_ToolHelp", "Win32_System_ProcessStatus", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Security"] }
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

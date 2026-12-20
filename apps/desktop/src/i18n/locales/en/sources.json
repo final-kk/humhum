@@ -1,0 +1,19 @@
+{
+  "onDemand": "Available on request",
+  "duration": "{{seconds}} s",
+  "toggle": "Switch between video and audio",
+  "audio": "Audio track",
+  "video": "Video",
+  "page": "Page",
+  "start": "Start (s)",
+  "time": "Time (s)",
+  "end": "End (s)",
+  "tile": "Tile {{tile}}",
+  "keep": "Unpin and keep the original",
+  "pinRange": "Pin listening range without automatically sending audio",
+  "reuse": "Include this view in future requests",
+  "unpin": "Unpin",
+  "pin": "Pin to session",
+  "files": "Session files {{total}}",
+  "pinned": " · Pinned "
+}

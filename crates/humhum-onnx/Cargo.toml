@@ -1,0 +1,8 @@
+[package]
+name = "humhum-onnx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ort.workspace = true

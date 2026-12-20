@@ -1,0 +1,114 @@
+--- a/modules/juce_audio_processors/utilities/juce_ExtensionsVisitor.h
++++ b/modules/juce_audio_processors/utilities/juce_ExtensionsVisitor.h
+@@ -104,6 +104,15 @@
+ 
+         virtual MemoryBlock getPreset() const = 0;
+         virtual bool setPreset (const MemoryBlock&) const = 0;
++        struct AutomationPoint
++        {
++            uint32 parameterId;
++            int sampleOffset;
++            float value;
++        };
++
++        virtual bool processWithHostAutomation (AudioBuffer<float>&, MidiBuffer&,
++                                                const AutomationPoint*, size_t) const { return false; }
+         virtual bool restoreHostedState (const MemoryBlock&) const { return false; }
+         virtual Steinberg::Vst::IEditController* getIEditControllerPtr() const noexcept { return nullptr; }
+     };
+--- a/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.cpp
++++ b/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.cpp
+@@ -2740,6 +2740,12 @@
+                     state.getData(), static_cast<int> (state.getSize()), true);
+             }
+ 
++            bool processWithHostAutomation (AudioBuffer<float>& buffer, MidiBuffer& midi,
++                                            const AutomationPoint* points, size_t count) const override
++            {
++                return const_cast<VST3PluginInstance*> (instance)->processHostAutomation (buffer, midi, points, count);
++            }
++
+             Vst::IEditController* getIEditControllerPtr() const noexcept override
+             {
+                 return instance->editController.get();
+@@ -2807,6 +2813,16 @@
+         }
+ 
+         return result;
++    }
++
++    bool processHostAutomation (AudioBuffer<float>& buffer, MidiBuffer& midi,
++                                const ExtensionsVisitor::VST3Client::AutomationPoint* points, size_t count)
++    {
++        const ScopedValueSetter<const ExtensionsVisitor::VST3Client::AutomationPoint*> setPoints (hostAutomationPoints, points);
++        const ScopedValueSetter<size_t> setCount (hostAutomationCount, count);
++        hostAutomationConsumed = false;
++        processBlock (buffer, midi);
++        return hostAutomationConsumed;
+     }
+ 
+     void prepareToPlay (double newSampleRate, int estimatedSamplesPerBlock) override
+@@ -3001,7 +3017,53 @@
+             inputParameterChanges->set (cachedParamValues.getParamID (index), value, 0);
+         });
+ 
++        if (hostAutomationCount != 0)
++        {
++            Vst::ParamID previousId = Vst::kNoParamId;
++            HostToClientParamQueue* queue = nullptr;
++            int previousOffset = -1;
++            for (size_t i = 0; i < hostAutomationCount; ++i)
++            {
++                const auto& point = hostAutomationPoints[i];
++                if (point.parameterId != previousId)
++                {
++                    Steinberg::int32 index = 0;
++                    queue = inputParameterChanges->addParameterData (point.parameterId, index);
++                    if (queue == nullptr)
++                        return;
++                    // The host curve takes precedence over queued controller writes for this parameter.
++                    queue->clear();
++                    previousId = point.parameterId;
++                    previousOffset = -1;
++                }
++
++                if (queue == nullptr || hostToClientParamQueueStorage.empty()
++                    || !(point.sampleOffset > previousOffset && point.sampleOffset < numSamples))
++                    return;
++
++                queue->append ({ point.sampleOffset, point.value });
++                previousOffset = point.sampleOffset;
++            }
++        }
++
+         processor->process (data);
++
++        if (hostAutomationCount != 0)
++        {
++            for (size_t i = 0; i < hostAutomationCount; ++i)
++            {
++                const auto& point = hostAutomationPoints[i];
++                if (i + 1 == hostAutomationCount || hostAutomationPoints[i + 1].parameterId != point.parameterId)
++                {
++                    if (auto* param = getParameterForID (point.parameterId))
++                    {
++                        param->setValueWithoutUpdatingProcessor (point.value);
++                        parameterDispatcher.push (param->getVstParamIndex(), point.value);
++                    }
++                }
++            }
++            hostAutomationConsumed = true;
++        }
+ 
+         outputParameterChanges->forEach ([&] (Steinberg::int32 vstParamIndex, Vst::ParamID id, float value)
+         {
+@@ -3580,6 +3642,9 @@
+         return {};
+     }
+ 
++    const ExtensionsVisitor::VST3Client::AutomationPoint* hostAutomationPoints = nullptr;
++    size_t hostAutomationCount = 0;
++    bool hostAutomationConsumed = false;
+     CachedParamValues cachedParamValues;
+     VSTComSmartPtr<ParameterChanges<HostToClientParamQueue>> inputParameterChanges  = addVSTComSmartPtrOwner (new ParameterChanges<HostToClientParamQueue>);
+     VSTComSmartPtr<ParameterChanges<ClientToHostParamQueue>> outputParameterChanges = addVSTComSmartPtrOwner (new ParameterChanges<ClientToHostParamQueue>);

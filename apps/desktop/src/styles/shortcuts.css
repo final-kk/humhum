@@ -1,0 +1,208 @@
+.float-win:has(> .shortcut-palette) { width: min(760px, 94vw); }
+.float-win:has(> :is(.shortcut-palette, .shortcut-manager)) {
+  min-width: min(368px, 92vw);
+  height: min(624px, 88dvh);
+}
+.shortcut-palette, .shortcut-manager {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  color: var(--text-1);
+  font-size: var(--fs-daw-sm);
+}
+.shortcut-palette .shortcut-search, .shortcut-toolbar, .shortcut-toolbar > *,
+.shortcut-row-tools, .shortcut-bindings, .shortcut-bindings > div,
+.shortcut-recorder, .shortcut-manager footer, .shortcut-palette footer,
+.shortcut-macro > div, .shortcut-toast :is(button, header) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.shortcut-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  flex: 1;
+  color: var(--text-3);
+}
+.shortcut-search .input-box {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 32px;
+}
+.shortcut-search > svg { position: absolute; left: 10px; pointer-events: none; }
+.shortcut-search .icon-btn { position: absolute; right: 4px; }
+.shortcut-palette .shortcut-search {
+  padding: var(--space-2_5) var(--space-4);
+  border-bottom: var(--border-hairline) solid var(--panel-border);
+  flex: none;
+}
+.shortcut-palette .shortcut-search > svg { left: calc(var(--space-4) + 10px); }
+.shortcut-palette .input-box { height: 34px; font-size: var(--fs-daw-md); }
+.shortcut-columns {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.shortcut-columns nav, .shortcut-results, .shortcut-rows {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.shortcut-columns nav {
+  flex: 0 0 clamp(112px, 23%, 168px);
+  padding: var(--space-2);
+  border-right: var(--border-hairline) solid var(--panel-border);
+  background: var(--inner-card-bg);
+}
+.shortcut-columns nav button {
+  width: 100%;
+  color: var(--text-2);
+  padding: var(--space-2) var(--space-2_5);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-daw-xs);
+  text-align: start;
+  border-radius: var(--radius-ctl-sm);
+}
+.shortcut-columns nav button:hover, .shortcut-results [role="option"]:hover,
+.shortcut-toast button:hover, .shortcut-bindings button:hover { background: var(--ghost-hover-bg); }
+.shortcut-columns nav button[aria-pressed="true"], .shortcut-results [role="option"][aria-selected="true"] {
+  background: var(--accent-tint-2);
+  color: var(--accent);
+}
+.shortcut-results {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-1_5);
+}
+.shortcut-results [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 50px;
+  cursor: pointer;
+  padding: var(--space-2) var(--space-2_5);
+  border-radius: var(--radius-ctl-md);
+}
+.shortcut-results [role="option"][aria-disabled="true"] {
+  color: var(--text-3);
+  cursor: default;
+}
+.shortcut-results [aria-selected="true"] { box-shadow: inset 2px 0 var(--accent); }
+.shortcut-result-copy, .shortcut-row > div:first-child {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-1);
+}
+.shortcut-result-copy > span, .shortcut-row strong { font-weight: var(--fw-semi); }
+.shortcut-result-copy > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shortcut-manager small, .shortcut-category, .shortcut-result-copy small,
+.shortcut-manager footer, .shortcut-palette footer {
+  color: var(--text-3);
+  font-size: var(--fs-daw-xs);
+  line-height: var(--lh-daw-multi);
+}
+.shortcut-manager footer, .shortcut-palette footer {
+  padding: var(--space-2_5) var(--space-4);
+  border-top: var(--border-hairline) solid var(--panel-border);
+  background: var(--inner-card-bg);
+  flex-wrap: wrap;
+}
+.shortcut-palette footer span { margin-inline-start: auto; color: var(--text-2); }
+.shortcut-result-copy + span { flex: none; }
+.shortcut-results kbd, .shortcut-bindings kbd, .shortcut-toast kbd {
+  display: inline-block;
+  padding: var(--space-0_5) var(--space-1_5);
+  border: var(--border-hairline) solid var(--panel-border-strong);
+  border-radius: var(--radius-ctl-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-daw-xs);
+  color: var(--text-2);
+  background: var(--inner-card-bg);
+  overflow-wrap: anywhere;
+}
+.shortcut-manager fieldset {
+  padding: var(--space-3) var(--space-4);
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+  border: none;
+  border-bottom: var(--border-hairline) solid var(--panel-border);
+}
+.shortcut-manager { container-type: inline-size; }
+.settings-main:has(> .shortcut-manager) { padding: 0; }
+.settings-main > .shortcut-manager { min-height: 388px; }
+.shortcut-toolbar, .shortcut-recorder { flex-wrap: wrap; }
+.shortcut-toolbar .shortcut-search { min-width: 156px; }
+.shortcut-toolbar select, .shortcut-macro select {
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  font-size: var(--fs-daw-sm);
+}
+.shortcut-manager option { background: var(--modal-bg); color: var(--text-1); }
+.shortcut-spacer { flex: 1; }
+.shortcut-rows { flex: 1; }
+.shortcut-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%) auto;
+  gap: var(--space-2);
+  border-bottom: var(--border-hairline) solid var(--panel-border);
+  padding: var(--space-2_5) var(--space-4);
+  overflow-wrap: anywhere;
+}
+.shortcut-row[data-error="true"] { background: var(--sig-danger-tint); }
+.shortcut-bindings { flex-wrap: wrap; justify-content: flex-end; }
+.shortcut-bindings > div { gap: 0; }
+.shortcut-bindings button { padding: 2px; color: var(--text-3); border-radius: var(--radius-ctl-sm); }
+.shortcut-row-tools { gap: var(--space-0_5); }
+.shortcut-manager .shortcut-issue, .shortcut-issue { color: var(--sig-danger); }
+.shortcut-palette > .shortcut-issue { padding: var(--space-4); }
+.shortcut-manager [role="status"] {
+  flex: 1;
+  min-width: 112px;
+  max-height: 54px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.shortcut-recorder, .shortcut-macro {
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent-tint-2);
+}
+.shortcut-recorder > div { flex: 1; padding: var(--space-2); background: var(--inner-card-bg); }
+.shortcut-recorder label, .shortcut-macro label { display: flex; gap: var(--space-2); align-items: center; }
+.shortcut-macro { display: grid; gap: var(--space-2); grid-column: 1 / -1; border-radius: var(--radius-ctl-md); }
+.shortcut-macro :is(select, input) { flex: 1; min-width: 0; }
+.shortcut-toast {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2450;
+  max-width: min(440px, 90vw);
+  max-height: 60dvh;
+  overflow: auto;
+  padding: var(--space-2_5) var(--space-3);
+  border-radius: var(--radius-island);
+  border: var(--border-hairline) solid var(--panel-border-strong);
+  box-shadow: var(--shadow-window);
+  color: var(--text-1);
+  font-size: var(--fs-daw-sm);
+}
+.shortcut-toast header { color: var(--text-3); justify-content: space-between; margin-bottom: var(--space-1); }
+.shortcut-toast button { padding: var(--space-1_5) var(--space-2); border-radius: var(--radius-ctl-sm); width: 100%; }
+@container (max-width: 500px) {
+  .shortcut-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .shortcut-bindings { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; }
+  .shortcut-manager fieldset, .shortcut-row, .shortcut-manager footer { padding-inline: var(--space-2); }
+}
+@media (max-width: 640px) {
+  .shortcut-category { display: none; }
+  .shortcut-columns nav { display: none; }
+}

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="554" viewBox="0 0 1080 554" role="img" aria-labelledby="title desc">
+  <title id="title">humhum · Headless</title>
+  <desc id="desc">MCP clients such as Codex, Claude Code, Antigravity and DeepSeek Harness launch humhum-mcp over stdio. The gateway talks to humhum-daemon over local gRPC. The daemon manages project state, the audio engine, plug-ins and vocals.</desc>
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#141932"/><stop offset=".48" stop-color="#0e1526"/><stop offset="1" stop-color="#0a1e2a"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#365cbd" stop-opacity=".19"/><stop offset="1" stop-color="#365cbd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mcp">
+      <stop stop-color="#30335f"/><stop offset="1" stop-color="#1b2e53"/>
+    </linearGradient>
+    <linearGradient id="daemon">
+      <stop stop-color="#18365a"/><stop offset="1" stop-color="#103841"/>
+    </linearGradient>
+    <linearGradient id="rail" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="470">
+      <stop stop-color="#ac9bf3"/><stop offset=".46" stop-color="#77a6fd"/><stop offset="1" stop-color="#50cebd"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1" fill="#9aafdf" opacity=".14"/>
+    </pattern>
+    <style>
+      text { font-family: 'Segoe UI', system-ui, sans-serif; fill: #f4f7ff; font-weight: 600; text-anchor: middle }
+      .client { font-size: 25px }
+      .service { font-size: 28px; font-weight: 650 }
+      .protocol { font-size: 20px; fill: #bdd0ef; text-anchor: start }
+      .module { font-size: 23px }
+      .glyph { stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    </style>
+  </defs>
+  <rect width="1080" height="554" rx="26" fill="url(#back)"/>
+  <rect width="1080" height="554" rx="26" fill="url(#light)"/>
+  <rect width="1080" height="554" rx="26" fill="url(#dots)"/>
+
+  <!-- Client marks identify examples only. All marks belong to their respective owners. -->
+  <g class="client">
+    <!-- https://openai.com/brand/ -->
+    <svg x="108" y="7" width="90" height="90" viewBox="0 0 716 716" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M508.749 317.399C516.777 287.314 508.991 253.884 485.389 230.282C461.788 206.681 428.36 198.895 398.273 206.923C376.231 184.928 343.39 174.956 311.148 183.596C278.906 192.234 255.45 217.292 247.36 247.361C217.291 255.451 192.233 278.91 183.595 311.149C174.957 343.391 184.927 376.232 206.924 398.274C198.896 428.359 206.683 461.789 230.284 485.391C253.885 508.992 287.313 516.779 317.401 508.75C339.442 530.745 372.286 540.717 404.525 532.079C436.767 523.441 460.223 498.384 468.313 468.315C498.383 460.224 523.44 436.766 532.078 404.526C540.716 372.285 530.747 339.443 508.749 317.402V317.399ZM470.899 244.776C486.892 260.77 493.488 282.601 490.687 303.412L415.577 260.046C412.411 258.218 408.509 258.218 405.345 260.046L317.401 310.82V277.526C317.401 275.191 318.652 273.005 320.676 271.837L387.644 233.174C414.178 218.353 448.346 222.223 470.901 244.776H470.899ZM357.837 311.144L398.275 334.491V381.185L357.837 404.532L317.398 381.185V334.491L357.837 311.144ZM264.776 269.693C265.207 239.305 285.644 211.649 316.453 203.393C338.3 197.54 360.505 202.744 377.127 215.573L302.014 258.937C298.848 260.764 296.898 264.144 296.898 267.798V369.346L268.065 352.699C266.043 351.531 264.776 349.353 264.776 347.017V269.691V269.693ZM203.391 316.454C209.244 294.608 224.854 277.978 244.276 269.999V356.73C244.276 360.384 246.226 363.763 249.392 365.591L337.337 416.365L308.503 433.013C306.481 434.181 303.961 434.188 301.939 433.02L234.971 394.357C208.868 378.789 195.138 347.261 203.391 316.454ZM244.775 470.9C228.781 454.906 222.186 433.075 224.986 412.264L300.096 455.63C303.263 457.457 307.164 457.457 310.328 455.63L398.273 404.856V438.149C398.273 440.485 397.022 442.671 394.997 443.839L328.029 482.502C301.495 497.322 267.327 493.452 244.772 470.9H244.775ZM450.897 445.982C450.466 476.371 430.029 504.027 399.22 512.283C377.373 518.136 355.168 512.932 338.547 500.102L413.659 456.738C416.826 454.911 418.775 451.532 418.775 447.877V346.329L447.609 362.977C449.631 364.145 450.897 366.323 450.897 368.659V445.985V445.982ZM512.282 399.221C506.429 421.068 490.819 437.697 471.397 445.676V358.946C471.397 355.292 469.448 351.912 466.281 350.085L378.336 299.311L407.17 282.663C409.192 281.495 411.712 281.487 413.734 282.655L480.702 321.318C506.805 336.887 520.536 368.415 512.282 399.221Z" fill="white"/>
+      </svg>
+    <text x="153" y="112">Codex</text>
+    <!-- https://claude.com/product/claude-code -->
+    <svg x="379.5" y="31" width="63" height="42" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M180 120H160V160H140V120H100V160H80V120H60V160H40V80H0V40H40V0H200V40H240V80H200V160H180V120Z" fill="#D97757"></path><path d="M80 20V40H60V20H80ZM180 20V40H160V20H180Z" fill="#141413"></path></svg>
+    <text x="411" y="112">Claude Code</text>
+    <!-- https://antigravity.google/assets/image/brand/antigravity-icon__full-color.svg -->
+    <svg x="630" y="13" width="78" height="78" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z" fill="#3186FF"/>
+      <mask id="mask0_6001_409" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="22" y="28" width="136" height="125">
+      <path d="M144.248 149.062C151.748 154.688 162.998 150.938 152.685 140.625C121.748 110.625 128.31 28.125 89.8727 28.125C51.4352 28.125 57.9977 110.625 27.0602 140.625C15.8102 151.875 27.9977 154.688 35.4977 149.062C64.5602 129.375 62.6852 94.6875 89.8727 94.6875C117.06 94.6875 115.185 129.375 144.248 149.062Z" fill="white"/>
+      </mask>
+      <g mask="url(#mask0_6001_409)">
+      <g filter="url(#filter0_f_6001_409)">
+      <ellipse cx="36.6225" cy="43.0872" rx="36.6225" ry="43.0872" transform="matrix(-0.112784 0.99362 -0.99362 -0.112781 106.557 -26.4847)" fill="#FFE432"/>
+      </g>
+      <g filter="url(#filter1_f_6001_409)">
+      <ellipse cx="155.163" cy="54.9292" rx="47.4118" ry="48.4541" transform="rotate(76.9243 155.163 54.9292)" fill="#FC413D"/>
+      </g>
+      <g filter="url(#filter2_f_6001_409)">
+      <ellipse cx="14.6006" cy="65.4425" rx="49.5515" ry="64.192" transform="rotate(74.1257 14.6006 65.4425)" fill="#00B95C"/>
+      </g>
+      <g filter="url(#filter3_f_6001_409)">
+      <ellipse cx="14.6006" cy="65.4425" rx="49.5515" ry="64.192" transform="rotate(74.1257 14.6006 65.4425)" fill="#00B95C"/>
+      </g>
+      <g filter="url(#filter4_f_6001_409)">
+      <ellipse cx="18.1226" cy="67.414" rx="48.5679" ry="53.4688" transform="rotate(45.6065 18.1226 67.414)" fill="#00B95C"/>
+      </g>
+      <g filter="url(#filter5_f_6001_409)">
+      <ellipse cx="121.837" cy="166.945" rx="46.6356" ry="44.9084" transform="rotate(76.9243 121.837 166.945)" fill="#3186FF"/>
+      </g>
+      <g filter="url(#filter6_f_6001_409)">
+      <ellipse cx="53.9456" cy="56.8997" rx="53.9456" ry="56.8997" transform="matrix(-0.409539 0.912293 -0.912294 -0.409537 162.811 -25.895)" fill="#FBBC04"/>
+      </g>
+      <g filter="url(#filter7_f_6001_409)">
+      <path d="M4.21557 239.063C-25.3231 227.467 25.1577 132.061 37.7105 100.085C50.2634 68.1097 84.3853 51.5888 113.924 63.1848C143.463 74.7809 178.474 138.65 165.921 170.626C153.368 202.601 33.7543 250.659 4.21557 239.063Z" fill="#3186FF"/>
+      </g>
+      <g filter="url(#filter8_f_6001_409)">
+      <path d="M183.197 120.315C175.289 129.545 154.652 124.839 137.102 109.803C119.553 94.7668 111.738 75.0955 119.646 65.8656C127.554 56.6357 148.191 61.3423 165.74 76.3782C183.289 91.414 191.105 111.085 183.197 120.315Z" fill="#749BFF"/>
+      </g>
+      <g filter="url(#filter9_f_6001_409)">
+      <ellipse cx="148.928" cy="36.7252" rx="71.1018" ry="44.199" transform="rotate(34.0763 148.928 36.7252)" fill="#FC413D"/>
+      </g>
+      <g filter="url(#filter10_f_6001_409)">
+      <ellipse cx="37.848" cy="46.0346" rx="38.1008" ry="22.1575" transform="rotate(112.516 37.848 46.0346)" fill="#FFEE48"/>
+      </g>
+      </g>
+      <defs>
+      <filter id="filter0_f_6001_409" x="4.09591" y="-44.1761" width="111.037" height="98.4416" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6.25234"/>
+      </filter>
+      <filter id="filter1_f_6001_409" x="46.2974" y="-53.0009" width="217.731" height="215.86" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="30.2268"/>
+      </filter>
+      <filter id="filter2_f_6001_409" x="-100.018" y="-36.7558" width="229.238" height="204.397" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="25.6957"/>
+      </filter>
+      <filter id="filter3_f_6001_409" x="-100.018" y="-36.7558" width="229.238" height="204.397" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="25.6957"/>
+      </filter>
+      <filter id="filter4_f_6001_409" x="-84.3985" y="-35.003" width="205.042" height="204.834" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="25.6957"/>
+      </filter>
+      <filter id="filter5_f_6001_409" x="27.9915" y="71.5493" width="187.691" height="190.791" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="24.4184"/>
+      </filter>
+      <filter id="filter6_f_6001_409" x="-11.8808" y="-98.7085" width="201.38" height="197.45" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="22.1301"/>
+      </filter>
+      <filter id="filter7_f_6001_409" x="-44.4432" y="19.9522" width="252.513" height="260.404" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="19.7631"/>
+      </filter>
+      <filter id="filter8_f_6001_409" x="81.1915" y="25.7722" width="140.46" height="134.637" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="17.6843"/>
+      </filter>
+      <filter id="filter9_f_6001_409" x="55.1499" y="-47.2531" width="187.555" height="167.957" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="14.9365"/>
+      </filter>
+      <filter id="filter10_f_6001_409" x="-24.2633" y="-27.1515" width="124.223" height="146.372" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="18.4865"/>
+      </filter>
+      </defs>
+      </svg>
+    <text x="669" y="112">Antigravity</text>
+    <!-- https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/apps/web/public/favicon-dark.svg -->
+    <svg x="899" y="24" width="56" height="56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 50 50" fill="none">
+        <path id="path" d="M48.8354 10.0479C48.3232 9.79199 48.1025 10.2798 47.8032 10.5278C47.7007 10.6079 47.6143 10.7119 47.5273 10.8076C46.7793 11.624 45.9048 12.1597 44.7622 12.0957C43.0923 12 41.666 12.5356 40.4058 13.8398C40.1377 12.2319 39.2476 11.272 37.8926 10.6558C37.1836 10.3359 36.4668 10.0156 35.9702 9.31982C35.6235 8.82373 35.5293 8.27197 35.356 7.72754C35.2456 7.3999 35.1353 7.06396 34.7651 7.00781C34.3633 6.94385 34.2056 7.2876 34.0479 7.57568C33.418 8.75195 33.1733 10.0479 33.1973 11.3599C33.2524 14.312 34.4736 16.6641 36.8999 18.3359C37.1758 18.5278 37.2466 18.7197 37.1597 19C36.9946 19.5757 36.7974 20.1357 36.624 20.7119C36.5137 21.0801 36.3486 21.1597 35.9624 21C34.6309 20.4321 33.481 19.5918 32.4644 18.5757C30.7393 16.8721 29.1792 14.9917 27.2334 13.52C26.7764 13.1758 26.3193 12.856 25.8467 12.5518C23.8618 10.584 26.1069 8.96777 26.627 8.77588C27.1704 8.57568 26.8159 7.8877 25.0591 7.896C23.3022 7.90381 21.6953 8.50391 19.647 9.30371C19.3477 9.42383 19.0322 9.51172 18.7095 9.58398C16.8501 9.22363 14.9199 9.14355 12.9033 9.37598C9.10596 9.80762 6.07275 11.6396 3.84326 14.7681C1.16455 18.5278 0.53418 22.7998 1.30664 27.2559C2.11768 31.9521 4.46582 35.8398 8.07373 38.8799C11.8159 42.0322 16.1255 43.5762 21.041 43.2803C24.0269 43.104 27.3516 42.6963 31.1016 39.4561C32.0469 39.936 33.0396 40.1279 34.686 40.272C35.9546 40.3921 37.1758 40.208 38.1211 40.0078C39.6021 39.688 39.4995 38.2881 38.9639 38.0322C34.623 35.9678 35.5762 36.8081 34.71 36.1279C36.9155 33.4639 40.2402 30.6958 41.54 21.728C41.6426 21.0161 41.5557 20.5679 41.54 19.9917C41.5322 19.6396 41.6108 19.5039 42.0049 19.4639C43.0923 19.3359 44.1479 19.0317 45.1167 18.4878C47.9292 16.9199 49.064 14.3438 49.3315 11.2559C49.3711 10.7837 49.3237 10.2959 48.8354 10.0479ZM24.3262 37.8398C20.1196 34.4639 18.0791 33.3521 17.2358 33.3999C16.4482 33.4482 16.5898 34.3682 16.7632 34.9678C16.9443 35.5601 17.1812 35.9683 17.5117 36.4878C17.7402 36.832 17.8979 37.3442 17.2832 37.728C15.9282 38.584 13.5728 37.4399 13.4624 37.3838C10.7207 35.7358 8.42822 33.5601 6.81348 30.584C5.25342 27.7197 4.34766 24.6479 4.19775 21.3677C4.1582 20.5757 4.38672 20.2959 5.15869 20.1519C6.17529 19.96 7.22314 19.9199 8.23926 20.0718C12.5327 20.7119 16.1885 22.6719 19.2529 25.7759C21.002 27.5439 22.3252 29.6558 23.6885 31.7202C25.1377 33.9121 26.6978 36 28.6831 37.7119C29.3843 38.312 29.9434 38.7681 30.479 39.104C28.8643 39.2881 26.1699 39.3281 24.3262 37.8398ZM26.3433 24.6001C26.3433 24.248 26.6191 23.9678 26.9658 23.9678C27.0444 23.9678 27.1152 23.9839 27.1782 24.0078C27.2651 24.04 27.3438 24.0879 27.4067 24.1602C27.5171 24.272 27.5801 24.4321 27.5801 24.6001C27.5801 24.9521 27.3042 25.2319 26.9575 25.2319C26.6108 25.2319 26.3433 24.9521 26.3433 24.6001ZM32.6064 27.8799C32.2046 28.0479 31.8027 28.1919 31.4165 28.208C30.8179 28.2397 30.1641 27.9922 29.8096 27.688C29.2583 27.2158 28.8643 26.9521 28.6987 26.1279C28.6279 25.7759 28.6675 25.2319 28.7305 24.9199C28.8721 24.248 28.7144 23.8159 28.2495 23.4238C27.8716 23.104 27.3911 23.0161 26.8633 23.0161C26.666 23.0161 26.4849 22.9277 26.3511 22.856C26.1304 22.7441 25.9492 22.4639 26.1226 22.1201C26.1777 22.0078 26.4458 21.7358 26.5088 21.688C27.2256 21.272 28.0527 21.4077 28.8169 21.7197C29.5259 22.0161 30.0615 22.5601 30.834 23.3281C31.6216 24.2559 31.7632 24.5117 32.2124 25.208C32.5669 25.752 32.8901 26.312 33.1104 26.9521C33.2446 27.3521 33.0713 27.6802 32.6064 27.8799Z" fill="#fff" fill-opacity="1.000000" fill-rule="nonzero"/>
+      </svg>
+    <text x="927" y="112">DeepSeek Harness</text>
+  </g>
+
+  <!-- A single stdio gateway per client, connected to the shared local daemon. -->
+  <g stroke="url(#rail)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M153 135v11q0 11 11 11h752q11 0 11-11v-11M411 135v22m258-22v22M540 157v48"/>
+    <path d="M540 275v53"/>
+    <path d="M540 398v56M202 454v-17q0-11 11-11h654q11 0 11 11v17"/>
+  </g>
+  <g fill="#bdb1ff">
+    <circle cx="153" cy="135" r="4.25"/><circle cx="411" cy="135" r="4.25"/>
+    <circle cx="669" cy="135" r="4.25"/><circle cx="927" cy="135" r="4.25"/>
+    <circle cx="540" cy="157" r="5"/>
+  </g>
+  <circle cx="540" cy="426" r="5" fill="#69d3cc"/>
+  <text x="560" y="188" class="protocol">MCP · stdio</text>
+  <text x="560" y="308" class="protocol">gRPC · localhost</text>
+
+  <g class="service">
+    <rect x="363" y="205" width="354" height="70" rx="16" stroke="#948cfa" stroke-width="1.8" fill="url(#mcp)"/>
+    <g class="glyph" stroke="#cdc3ff" transform="translate(420 223)">
+      <path d="M10 8 1 17l9 9M26 8l9 9-9 9M21 3l-6 28"/>
+    </g>
+    <text x="569" y="249">humhum-mcp</text>
+    <rect x="363" y="328" width="354" height="70" rx="16" stroke="#5ec7dc" stroke-width="1.8" fill="url(#daemon)"/>
+    <g class="glyph" stroke="#80e2eb" transform="translate(392 345)">
+      <rect x="0" y="2" width="36" height="13" rx="4"/><rect x="0" y="21" width="36" height="13" rx="4"/>
+      <path d="M7 8.5h1M7 27.5h1M21 8.5h8M21 27.5h8"/>
+    </g>
+    <text x="570" y="372">humhum-daemon</text>
+  </g>
+
+  <g class="module">
+    <g fill="#14293a" stroke="#345366" stroke-width="1.5">
+      <rect x="48" y="454" width="308" height="72" rx="15"/>
+      <rect x="386" y="454" width="308" height="72" rx="15"/>
+      <rect x="724" y="454" width="308" height="72" rx="15"/>
+    </g>
+    <g class="glyph" stroke="#70dcca" transform="translate(94 472)">
+      <path d="m1 10 18-9 18 9-18 9zM1 18l18 9 18-9M1 26l18 9 18-9"/>
+    </g>
+    <text x="233" y="498">Project State</text>
+    <path class="glyph" d="M432 486v8m7-15v22m7-28v34m7-26v18m7-14v10m7-17v24m7-16v8" stroke="#70dcca"/>
+    <text x="572" y="498">Audio Engine</text>
+    <g class="glyph" stroke="#70dcca" transform="translate(752 472)">
+      <path d="M1 6h17m10 0h8M1 18h7m10 0h18M1 30h17m10 0h8"/>
+      <circle cx="23" cy="6" r="4.5"/><circle cx="13" cy="18" r="4.5"/><circle cx="23" cy="30" r="4.5"/>
+    </g>
+    <text x="906" y="498">Plugins &amp; Vocals</text>
+  </g>
+
+  <!-- DeepSeek Harness favicon
+MIT License
+
+Copyright (c) 2026 DeepSeek
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+  -->
+</svg>

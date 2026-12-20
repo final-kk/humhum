@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Project History DAG & Snapshots (Consuming Unified Design Tokens)
+   ========================================================================== */
+
+.project-history {
+  --history-lane-0: var(--accent);
+  --history-lane-1: var(--secondary);
+  --history-lane-2: var(--ai-accent);
+  min-width: 0;
+  overflow: auto;
+}
+
+.project-history > * { flex-shrink: 0; }
+
+.project-history-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.project-history-actions > strong { margin-right: auto; }
+.project-history-actions > input { max-width: 15rem; }
+
+.project-history-graph {
+  display: flex;
+  border: var(--border-hairline) solid var(--inner-card-border);
+  border-radius: var(--radius-inner);
+  background: var(--inner-card-bg);
+  max-height: 270px;
+  overflow: auto;
+}
+
+.project-history-graph svg { flex: none; }
+.project-history-rows { flex: 1; min-width: 13rem; }
+
+.project-history-row {
+  color: inherit;
+  display: flex;
+  width: 100%;
+  height: 36px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  text-align: left;
+  border-radius: var(--radius-ctl-sm);
+  overflow: hidden;
+  transition: background-color var(--dur-feedback) var(--ease-studio);
+}
+
+.project-history-row[aria-pressed="true"],
+.project-history-row:hover { background: var(--accent-tint-1); }
+.project-history-row code { color: var(--text-3); flex: none; }
+.project-history-row .badge { white-space: nowrap; }
+.project-history-summary { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+
+.project-history-selected {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-1_5) var(--space-2_5);
+  border-radius: var(--radius-ctl-md);
+  border: var(--border-hairline) solid var(--inner-card-border);
+  background: var(--inner-card-bg);
+  font-size: var(--fs-daw-xs);
+}
+
+.project-history-comparison {
+  display: grid;
+  padding: var(--space-2) var(--space-2_5);
+  gap: var(--space-1_5);
+  border: var(--border-hairline) solid var(--inner-card-border);
+  border-radius: var(--radius-ctl-md);
+  background: var(--inner-card-bg);
+  font-size: var(--fs-daw-xs);
+}
+
+.project-history-audio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-history-node {
+  cursor: pointer;
+}
+
+.project-history-review {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1_5);
+}

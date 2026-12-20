@@ -1,0 +1,14 @@
+[package]
+name = "humhum-lab"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+humhum-music.workspace = true
+humhum-state.workspace = true
+humhum-schema.workspace = true
+humhum-paths.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+tempfile = "3"

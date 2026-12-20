@@ -1,0 +1,2 @@
+export const guidance =
+  "Capture the baseline before editing. Keep the proposal in a different muted clip. Rebase with resolution report first. For equal-size chord voicings, ascendingVoices:true explicitly pairs low to high. Use matchFragments:true to carry expression over exact same-pitch splits. If fields conflict preview both manual and generated choices. Neither preference grants approval.";

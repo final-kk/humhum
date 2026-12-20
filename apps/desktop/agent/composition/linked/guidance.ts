@@ -1,0 +1,2 @@
+export const guidance =
+  "For single-line bass use {action:'bind',links:[{follow:'harmony'}]} (all selected notes become the same pitch class). For simultaneous keys use {action:'bind',links:[{follow:'voicing',inversion:0}]} (closed chord, low to high; select note_ids to exclude ornaments). Bind section or phrase links explicitly. A section offset of -2 starts two beats before its entrance. Rebind with fewer fields to detach locally. Inspect dependents before reharmonizing. Do not infer a link from mere proximity.";

@@ -1,0 +1,198 @@
+--- a/modules/juce_audio_processors/processors/juce_PluginDescription.h
++++ b/modules/juce_audio_processors/processors/juce_PluginDescription.h
+@@ -126,6 +126,9 @@
+     */
+     int uniqueId = 0;
+ 
++    /** The factory's canonical component class ID for VST3 descriptions. */
++    String vst3ClassId;
++
+     /** True if the plug-in identifies itself as a synthesiser. */
+     bool isInstrument = false;
+ 
+--- a/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.cpp
++++ b/modules/juce_audio_processors/format_types/juce_VST3PluginFormat.cpp
+@@ -238,6 +238,7 @@
+         if (! uid)
+             continue;
+ 
++        description.vst3ClassId         = String (uid->toString());
+         description.deprecatedUid       = getHashForRange (uid->data());
+         description.uniqueId            = getHashForRange (getNormalisedTUID (uid->data()));
+ 
+@@ -273,6 +274,7 @@
+     description.numInputChannels    = numInputs;
+     description.numOutputChannels   = numOutputs;
+ 
++    description.vst3ClassId         = String (VST3::UID { info.cid }.toString());
+     description.deprecatedUid       = getHashForRange (info.cid);
+     description.uniqueId            = getHashForRange (getNormalisedTUID (info.cid));
+ 
+@@ -1463,14 +1465,28 @@
+     static Steinberg::int32 findClassMatchingDescription (VSTComSmartPtr<IPluginFactory> factory, const PluginDescription& desc)
+     {
+         const auto numClasses = factory->countClasses();
++        auto exactMatch = numClasses;
+ 
+         for (auto i = decltype (numClasses){}; i < numClasses; ++i)
+         {
+             PClassInfo info{};
+-            factory->getClassInfo (i, &info);
+-
+-            if (std::strcmp (info.category, kVstAudioEffectClass) != 0)
++
++            if (factory->getClassInfo (i, &info) != kResultOk
++                || std::strcmp (info.category, kVstAudioEffectClass) != 0)
+                 continue;
++
++            if (desc.vst3ClassId.isNotEmpty())
++            {
++                if (String (VST3::UID { info.cid }.toString()) == desc.vst3ClassId)
++                {
++                    if (exactMatch != numClasses)
++                        return numClasses;
++
++                    exactMatch = i;
++                }
++
++                continue;
++            }
+ 
+             const auto uniqueId = getHashForRange (getNormalisedTUID (info.cid));
+             const auto deprecatedUid = getHashForRange (info.cid);
+@@ -1484,7 +1500,7 @@
+             return i;
+         }
+ 
+-        return numClasses;
++        return exactMatch;
+     }
+ 
+     RefCountedDllHandle::Ptr handle;
+@@ -2718,6 +2734,17 @@
+                 return instance->setStateFromPresetFile (rawData);
+             }
+ 
++            bool restoreHostedState (const MemoryBlock& state) const override
++            {
++                return const_cast<VST3PluginInstance*> (instance)->restoreStateInformation (
++                    state.getData(), static_cast<int> (state.getSize()), true);
++            }
++
++            Vst::IEditController* getIEditControllerPtr() const noexcept override
++            {
++                return instance->editController.get();
++            }
++
+             void createARAFactoryAsync (std::function<void (ARAFactoryWrapper)> cb) const noexcept override
+             {
+                 cb (ARAFactoryWrapper { ::juce::getARAFactory (instance->holder->module) });
+@@ -3319,38 +3346,66 @@
+ 
+     void setStateInformation (const void* data, int sizeInBytes) override
+     {
+-        // The VST3 plugin format requires that get/set state calls are made
+-        // from the message thread.
+-        // We'll lock the message manager here as a safety precaution, but some
+-        // plugins may still misbehave!
+-
++        restoreStateInformation (data, sizeInBytes, false);
++    }
++
++    bool restoreStateInformation (const void* data, int sizeInBytes, bool checked)
++    {
+         JUCE_ASSERT_MESSAGE_THREAD
+         MessageManagerLock lock;
+-
+         parameterDispatcher.flush();
+ 
+-        if (auto head = AudioProcessor::getXmlFromBinary (data, sizeInBytes))
+-        {
+-            auto componentStream (createMemoryStreamForState (*head, "IComponent"));
+-
+-            if (componentStream != nullptr && holder->component != nullptr)
+-                holder->component->setState (componentStream.get());
+-
+-            if (editController != nullptr)
++        const auto head = AudioProcessor::getXmlFromBinary (data, sizeInBytes);
++        if (head == nullptr || (checked && ! head->hasTagName ("VST3PluginState")))
++            return false;
++
++        auto componentStream = createMemoryStreamForState (*head, "IComponent");
++        if (componentStream != nullptr && holder->component != nullptr)
++        {
++            const auto result = holder->component->setState (componentStream.get());
++            if (checked && result != kResultOk)
++                return false;
++        }
++        else if (checked)
++        {
++            return false;
++        }
++
++        if (editController != nullptr)
++        {
++            if (componentStream != nullptr)
+             {
+-                if (componentStream != nullptr)
++                Steinberg::int64 result;
++                if (componentStream->seek (0, IBStream::kIBSeekSet, &result) != kResultOk && checked)
++                    return false;
++
++                if (checked)
+                 {
+-                    Steinberg::int64 result;
+-                    componentStream->seek (0, IBStream::kIBSeekSet, &result);
++                    const auto status = editController->setComponentState (componentStream.get());
++                    if (status != kResultOk && status != kNotImplemented)
++                        return false;
++
++                    resetParameters();
++                }
++                else
++                {
+                     setComponentStateAndResetParameters (*componentStream);
+                 }
+-
+-                auto controllerStream (createMemoryStreamForState (*head, "IEditController"));
+-
+-                if (controllerStream != nullptr)
+-                    editController->setState (controllerStream.get());
+             }
+-        }
++
++            if (auto controllerStream = createMemoryStreamForState (*head, "IEditController"))
++            {
++                const auto status = editController->setState (controllerStream.get());
++                if (checked && status != kResultOk && status != kNotImplemented)
++                    return false;
++            }
++            else if (checked && head->getChildByName ("IEditController") != nullptr)
++            {
++                return false;
++            }
++        }
++
++        return true;
+     }
+ 
+     void setComponentStateAndResetParameters (MemoryStream& stream)
+--- a/modules/juce_audio_processors/utilities/juce_ExtensionsVisitor.h
++++ b/modules/juce_audio_processors/utilities/juce_ExtensionsVisitor.h
+@@ -38,6 +38,7 @@
+ namespace Steinberg::Vst
+ {
+     class IComponent;
++    class IEditController;
+ } // namespace Steinberg::Vst
+ 
+ #endif
+@@ -103,6 +104,8 @@
+ 
+         virtual MemoryBlock getPreset() const = 0;
+         virtual bool setPreset (const MemoryBlock&) const = 0;
++        virtual bool restoreHostedState (const MemoryBlock&) const { return false; }
++        virtual Steinberg::Vst::IEditController* getIEditControllerPtr() const noexcept { return nullptr; }
+     };
+ 
+     /** Can be used to retrieve information about an AudioUnit that is wrapped by an AudioProcessor. */

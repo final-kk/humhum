@@ -1,0 +1,19 @@
+{
+  "open": "Opening project",
+  "read": "Reading project files",
+  "history": "Restoring project history",
+  "wait": "Waiting for audio engine",
+  "plugins": "Preparing plug-ins",
+  "compile": "Compiling playback plan",
+  "media": "Preparing audio",
+  "switch": "Switching projects and updating the interface",
+  "engine": "Starting audio engine",
+  "activate": "Starting audio engine and updating the interface",
+  "start": "Starting humhum",
+  "step": "Step {{step}} / 5",
+  "revisions": "revisions",
+  "pluginUnits": "plug-ins",
+  "work": "Processed {{completed}} / {{total}} {{unit}}",
+  "elapsed": "Elapsed {{seconds}} s",
+  "waitHint": "Waiting for the audio engine or a plug-in to initialize. You can still minimize or close this window using the title bar."
+}

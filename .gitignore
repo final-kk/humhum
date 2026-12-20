@@ -1,0 +1,50 @@
+# Local builds, dependency caches and downloaded test assets
+/target/
+**/target/
+**/*.rs.bk
+/local-release/
+/local-archive/
+/apps/desktop/node_modules/
+/apps/desktop/dist/
+/apps/desktop/src-tauri/gen/
+/workers/*/build/
+/.vst3-test-vault/
+
+# Local development, experiments and temporary exports
+/.temp/
+/.local/
+/.improve/
+/data/
+/projects/
+/examples/midnight_basin_blues_jazz/
+/examples/exports/
+/cache/
+/portable.flag
+*.wav
+*.log
+*.tmp
+*.bak
+.ruff_cache/
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]
+
+# Local settings and credentials
+AGENTS.override.md
+agents.override.md
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+.npmrc
+
+# Editors and OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

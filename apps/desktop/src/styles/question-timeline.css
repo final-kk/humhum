@@ -1,0 +1,26 @@
+.question-prompt,
+.question-reply {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-1_5);
+}
+
+.question-prompt .question-title span {
+  white-space: pre-wrap;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.question-reply .agent-user-bubble > div + div {
+  margin-top: var(--space-1_5);
+}
+
+.question-outcome {
+  color: var(--agent-text-2);
+  font-size: var(--fs-agent-xs);
+}
+
+.question-reply:has(.agent-user-bubble) .question-outcome {
+  align-self: flex-end;
+}

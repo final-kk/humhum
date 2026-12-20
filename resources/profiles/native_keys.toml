@@ -1,0 +1,51 @@
+id = "native_keys"
+name = "Native Electric Keys & Pluck"
+default_articulation = "normal"
+
+[expression_cc_map]
+dynamics = 11
+brightness = 1
+vibrato = 74
+
+[articulations.normal]
+gate_scale = 1.0
+velocity_scale = 1.0
+attack_scale = 1.0
+brightness_offset = 0.0
+
+[articulations.legato]
+keyswitch_note = 24
+cc_overrides = [[68, 127]]
+gate_scale = 1.04
+velocity_scale = 0.94
+attack_scale = 1.30
+brightness_offset = -0.06
+
+[articulations.staccato]
+keyswitch_note = 25
+cc_overrides = [[68, 0]]
+gate_scale = 0.40
+velocity_scale = 1.08
+attack_scale = 0.65
+brightness_offset = 0.16
+
+[articulations.spiccato]
+keyswitch_note = 26
+gate_scale = 0.30
+velocity_scale = 1.12
+attack_scale = 0.55
+brightness_offset = 0.22
+
+[articulations.pizzicato]
+keyswitch_note = 27
+gate_scale = 0.35
+velocity_scale = 1.05
+attack_scale = 0.50
+brightness_offset = 0.10
+
+[articulations.accent]
+keyswitch_note = 28
+gate_scale = 0.95
+velocity_scale = 1.24
+attack_scale = 0.65
+brightness_offset = 0.24

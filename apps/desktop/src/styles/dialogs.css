@@ -1,0 +1,65 @@
+.hh-dialog {
+  width: min(404px, 92vw);
+  max-height: 88dvh;
+  padding: 0;
+  margin: auto;
+  color: var(--text-1);
+  background: var(--modal-bg);
+  border: var(--border-hairline) solid var(--panel-border-strong);
+  border-radius: var(--radius-island);
+  box-shadow: var(--panel-rim), var(--shadow-window);
+  font-size: var(--fs-daw-sm);
+  overflow: visible;
+}
+.hh-dialog[open] { display: flex; flex-direction: column; }
+.hh-dialog::backdrop { background: var(--scrim-bg); backdrop-filter: blur(6px); }
+.hh-dialog > header, .hh-dialog > footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+.hh-dialog > header { padding-bottom: var(--space-2); }
+.hh-dialog-heading { display: grid; min-width: 0; flex: 1; gap: var(--space-1); overflow-wrap: anywhere; }
+.hh-dialog-heading h3 { font-weight: var(--fw-semi); font-size: var(--fs-daw-md); }
+.hh-dialog > header .icon-btn { color: var(--text-3); }
+.hh-dialog-body { padding: var(--space-2) var(--space-4) var(--space-4); overflow: auto; }
+.hh-dialog-body > p { color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.hh-dialog-body > .hh-dialog-detail {
+  font-size: var(--fs-daw-xs);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-well);
+  border-radius: var(--radius-ctl-md);
+}
+.hh-dialog > footer {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  border-top: var(--border-hairline) solid var(--panel-border);
+}
+.hh-dialog-icon {
+  display: grid;
+  place-items: center;
+  height: var(--ctl-daw-lg);
+  aspect-ratio: 1;
+  border-radius: var(--radius-ctl-md);
+  color: var(--accent);
+  background: var(--accent-tint-2);
+}
+.hh-dialog:is([data-variant="danger"],[data-variant="error"]) .hh-dialog-icon {
+  background: var(--sig-danger-tint);
+  color: var(--sig-danger);
+}
+.hh-dialog > footer .pill-btn.danger {
+  background: var(--sig-danger);
+  color: var(--sig-danger-fg);
+  font-weight: var(--fw-semi);
+}
+.hh-dialog > footer .pill-btn.danger:hover { filter: brightness(1.08); }
+.hh-dialog :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hh-dialog[data-variant="form"] { width: min(620px, 92vw); font-size: var(--fs-daw-xs); }
+.hh-dialog[data-variant="form"] > footer { justify-content: space-between; }
+.hh-dialog-notice.toast-container { top: auto; bottom: var(--space-4); max-width: 90vw; }
+.hh-dialog-notice .toast { border-radius: var(--radius-inner); max-width: 100%; }
+.hh-dialog-notice .toast span { white-space: pre-wrap; user-select: text; overflow-wrap: anywhere; max-height: 32dvh; overflow: auto; }
+.hh-dialog-notice .toast > :is(svg, button) { flex: none; }

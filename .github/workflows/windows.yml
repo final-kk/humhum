@@ -1,0 +1,54 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: node scripts/build/check-public.mjs
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: rustup default stable
+      - working-directory: apps/desktop
+        run: |
+          npm ci
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run build:agent
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run build
+      - run: cargo check --workspace --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - working-directory: apps/desktop
+        run: node --test check-i18n.test.mjs "src/**/*.test.ts" "agent/*.test.ts"
+      - run: cargo test --locked -p humhum-audio --test offline_bounce_smoke
+      - run: cargo build --locked -p humhum-daemon -p humhum-mcp
+      - run: node --test scripts/harness/mcp-script.test.mjs
+      - run: node scripts/harness/paths-smoke.mjs
+
+  vst3:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cmake -S workers/vst3-juce-worker -B workers/vst3-juce-worker/build -A x64
+      - run: cmake --build workers/vst3-juce-worker/build --config Release --parallel 2

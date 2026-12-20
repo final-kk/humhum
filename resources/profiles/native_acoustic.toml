@@ -1,0 +1,52 @@
+id = "native_acoustic"
+name = "Native Acoustic Ballad (Piano, Strings & Solo Leads)"
+default_articulation = "legato"
+
+[expression_cc_map]
+dynamics = 11
+brightness = 1
+vibrato = 74
+
+[articulations.normal]
+gate_scale = 1.0
+velocity_scale = 1.0
+attack_scale = 1.0
+brightness_offset = 0.0
+
+[articulations.legato]
+keyswitch_note = 24
+cc_overrides = [[68, 127]]
+gate_scale = 1.04
+velocity_scale = 0.96
+attack_scale = 1.15
+brightness_offset = -0.04
+
+[articulations.staccato]
+keyswitch_note = 25
+cc_overrides = [[68, 0]]
+gate_scale = 0.48
+velocity_scale = 1.06
+attack_scale = 0.65
+brightness_offset = 0.10
+
+[articulations.spiccato]
+keyswitch_note = 26
+cc_overrides = [[68, 0]]
+gate_scale = 0.34
+velocity_scale = 1.10
+attack_scale = 0.55
+brightness_offset = 0.14
+
+[articulations.pizzicato]
+keyswitch_note = 27
+gate_scale = 0.40
+velocity_scale = 1.02
+attack_scale = 0.50
+brightness_offset = 0.06
+
+[articulations.accent]
+keyswitch_note = 28
+gate_scale = 0.98
+velocity_scale = 1.18
+attack_scale = 0.72
+brightness_offset = 0.14

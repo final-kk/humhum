@@ -1,0 +1,15 @@
+{
+  "clip": "{{track}} · {{type}} “{{name}}”",
+  "drums": "Drum sequencer",
+  "variants": "Variations",
+  "sampler": "Sampler",
+  "warp": "Tempo & pitch",
+  "transcribe": "Selected audio clip ready for transcription",
+  "midi": "Selected MIDI clip ready",
+  "project": "Project ready",
+  "instrument": "Selected sampler track ready",
+  "audio": "Selected audio clip ready",
+  "noClip": "{{name}} (no clip selected)",
+  "noSelection": "No track or clip selected",
+  "switch": "Switch creative tool"
+}

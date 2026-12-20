@@ -1,0 +1,20 @@
+{
+  "preference": "创作偏好",
+  "ask": "向你提问",
+  "waiting": "等待你回答或跳过",
+  "seconds": "剩余 {{seconds}} 秒",
+  "countdown": "点击聊天区可停止计时。超时后将告知助手你未响应。",
+  "engaged": "已停止倒计时，回答或跳过后继续",
+  "custom": "自填",
+  "progress": "已填 {{filled}} / {{total}}",
+  "elapsed": "时间已到，等待助手接收未响应通知",
+  "timedOut": "已超时 · 你没有作出选择",
+  "unanswered": "本轮未回答",
+  "skipped": "已跳过",
+  "skippedItems": "已跳过第 {{numbers}} 项",
+  "unansweredItems": "第 {{numbers}} 项未回答",
+  "range": "第 {{start}} 至 {{end}} 拍",
+  "input": "也可以直接输入想法",
+  "submit": "提交回答",
+  "skipAll": "全部跳过"
+}

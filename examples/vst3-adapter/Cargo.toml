@@ -1,0 +1,18 @@
+[package]
+name = "humhum-vst3-adapter-example"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+humhum-api.workspace = true
+humhum-daemon.workspace = true
+humhum-mcp = { path = "../../crates/humhum-mcp" }
+humhum-schema.workspace = true
+humhum-worker-ipc.workspace = true
+tempfile = "3"
+tokio.workspace = true

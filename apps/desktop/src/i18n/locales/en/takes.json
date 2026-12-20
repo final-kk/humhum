@@ -1,0 +1,19 @@
+{
+  "noAudio": "No audition audio returned",
+  "comp": "Current comp",
+  "raw": "Original take",
+  "failed": "Couldn’t apply selection",
+  "group": "Take group {{index}}",
+  "count_one": " Group {{index}} · {{count}} take",
+  "count_other": " Group {{index}} · {{count}} takes",
+  "selection": "Current comp selection",
+  "range": "Take {{number}} · {{range}}",
+  "number": "Take {{number}}",
+  "details": "Take {{number}} · {{name}} · {{range}}",
+  "hint": "Drag to select a beat range or click for the full take",
+  "used": "Used ",
+  "fade": "Crossfade (ms)",
+  "audition": "Audition take",
+  "auditionComp": "Audition comp",
+  "use": "Use selection"
+}

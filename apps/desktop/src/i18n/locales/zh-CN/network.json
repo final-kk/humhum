@@ -1,0 +1,11 @@
+{
+  "saved": "已保存网络配置。",
+  "title": "网络与代理",
+  "appliesTo": "模型、搜索与 HTTP 读取",
+  "mode": "代理方式",
+  "system": "系统代理",
+  "direct": "直连",
+  "address": "代理地址",
+  "bypass": "绕过代理的主机名",
+  "save": "保存网络配置"
+}

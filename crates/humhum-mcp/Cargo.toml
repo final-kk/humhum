@@ -1,0 +1,28 @@
+[package]
+name = "humhum-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tempfile = "3"
+humhum-paths.workspace = true
+base64.workspace = true
+clap.workspace = true
+humhum-api.workspace = true
+humhum-compiler.workspace = true
+humhum-edit.workspace = true
+humhum-schema.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+hound.workspace = true
+humhum-state.workspace = true
+humhum-daemon.workspace = true
+uuid.workspace = true

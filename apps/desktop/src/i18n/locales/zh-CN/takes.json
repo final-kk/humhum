@@ -1,0 +1,18 @@
+{
+  "noAudio": "试听未返回音频",
+  "comp": "当前拼接试听",
+  "raw": "原始遍次试听",
+  "failed": "选段未能提交",
+  "group": "第 {{index}} 组录音遍次",
+  "count_other": " 录音组 {{index}} · {{count}} 遍",
+  "selection": "当前拼接选段",
+  "range": "第 {{number}} 遍 · {{range}}",
+  "number": "第 {{number}} 遍",
+  "details": "第 {{number}} 遍 · {{name}} · {{range}}",
+  "hint": "拖动选择工程拍范围，单击选择整遍",
+  "used": "已采用 ",
+  "fade": "接入淡化（ms）",
+  "audition": "试听此遍",
+  "auditionComp": "试听拼接",
+  "use": "采用选段"
+}

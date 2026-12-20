@@ -1,0 +1,20 @@
+{
+  "preference": "Creative preference",
+  "ask": "Question for you",
+  "waiting": "Waiting for you to answer or skip",
+  "seconds": "{{seconds}} seconds left",
+  "countdown": "Click in chat to stop the timer. When time runs out, the assistant is notified that you haven’t answered.",
+  "engaged": "Timer stopped. Answer or skip to continue.",
+  "custom": "Write in",
+  "progress": "{{filled}} of {{total}} done",
+  "elapsed": "Time is up. Waiting for the assistant to receive the no-response notice.",
+  "timedOut": "Time expired without a selection",
+  "unanswered": "Unanswered this turn",
+  "skipped": "Skipped",
+  "skippedItems": "Skipped {{numbers}}",
+  "unansweredItems": "Unanswered · {{numbers}}",
+  "range": "Beats {{start}}–{{end}}",
+  "input": "You can also type your own answer",
+  "submit": "Submit answer",
+  "skipAll": "Skip all"
+}

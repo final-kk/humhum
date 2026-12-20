@@ -1,0 +1,53 @@
+id = "native_strings_demo"
+name = "Native Strings & Pad Ensemble"
+default_articulation = "legato"
+
+[expression_cc_map]
+dynamics = 11
+brightness = 1
+vibrato = 74
+
+[articulations.normal]
+keyswitch_note = 24
+gate_scale = 1.0
+velocity_scale = 1.0
+attack_scale = 1.0
+brightness_offset = 0.0
+
+[articulations.legato]
+keyswitch_note = 25
+cc_overrides = [[68, 127], [1, 72]]
+gate_scale = 1.06
+velocity_scale = 0.96
+attack_scale = 1.35
+brightness_offset = -0.04
+
+[articulations.staccato]
+keyswitch_note = 26
+cc_overrides = [[68, 0]]
+gate_scale = 0.42
+velocity_scale = 1.10
+attack_scale = 0.45
+brightness_offset = 0.18
+
+[articulations.spiccato]
+keyswitch_note = 27
+cc_overrides = [[68, 0]]
+gate_scale = 0.28
+velocity_scale = 1.15
+attack_scale = 0.38
+brightness_offset = 0.25
+
+[articulations.pizzicato]
+keyswitch_note = 28
+gate_scale = 0.32
+velocity_scale = 1.06
+attack_scale = 0.30
+brightness_offset = 0.12
+
+[articulations.accent]
+keyswitch_note = 29
+gate_scale = 0.96
+velocity_scale = 1.25
+attack_scale = 0.55
+brightness_offset = 0.22

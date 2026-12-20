@@ -1,0 +1,21 @@
+{
+  "browser": "System performance is unavailable in browser preview",
+  "hint": "System CPU, physical memory, peak DSP load and new XRUNs in the last second. Open the performance monitor.",
+  "xruns": "XRUNs ",
+  "incomplete": "Some processes are inaccessible. Memory and I/O totals may be low.",
+  "waiting": "Waiting for system samples…",
+  "memory": "Memory",
+  "peak": "Peak DSP",
+  "minutes": " min",
+  "project": "Current project (up to 4 h)",
+  "stats": "Avg DSP {{average}} · P99 {{percentile}} · XRUNs +{{delta}} / {{total}} total",
+  "chart": "Performance history",
+  "chartHint": "The dashed line marks 100% of the processing budget. Red lines mark new XRUNs. DSP values use received telemetry. Simultaneous events do not imply causation.",
+  "block": "{{frames}} frames · {{rate}} Hz · PDC {{pdc}} samples · {{budget}}",
+  "capacity": "ms/block · Available {{free}} / {{total}} · Committed {{committed}} /",
+  "group": "{{limit}} · Private memory {{privateBytes}} · Group I/O {{io}}/s",
+  "events": "Actions & issues",
+  "delta": "XRUNs +{{total}} ",
+  "peakValue": "Peak {{peak}}",
+  "private": "Current private memory by process"
+}

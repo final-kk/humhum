@@ -1,0 +1,16 @@
+{
+  "changed": "Source changed",
+  "outputs_one": "{{count}} output",
+  "outputs_other": "{{count}} outputs",
+  "loading": "Reading freeze status…",
+  "empty": "This track has no outputs to freeze.",
+  "plugin": "Plug-in output",
+  "bus": "{{plugin}} · Output {{bus}}",
+  "frozen": "Frozen",
+  "refreeze": "Refreeze",
+  "freeze": "Freeze",
+  "unfreeze": "Unfreeze",
+  "unfreezeAll": "Unfreeze all",
+  "freezeAll": "Freeze all outputs",
+  "busy": "Updating freeze state…"
+}

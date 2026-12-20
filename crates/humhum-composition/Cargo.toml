@@ -1,0 +1,10 @@
+[package]
+name = "humhum-composition"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+humhum-music.workspace = true
+humhum-schema.workspace = true
+uuid.workspace = true

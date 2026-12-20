@@ -1,0 +1,157 @@
+.candidate-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  margin-block: var(--space-2);
+  border-radius: var(--radius-inner);
+  border: var(--border-hairline) solid var(--inner-card-border);
+  background: var(--inner-card-bg);
+  color: var(--agent-text-1, var(--text-1));
+  font-size: var(--fs-daw-md);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.candidate-card :is(p, small) { margin: 0; }
+.candidate-card select {
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-ctl-md);
+  border: var(--border-hairline) solid var(--inner-card-border);
+  background: transparent;
+  color: inherit;
+  font-size: var(--fs-daw-sm);
+}
+.candidate-card option { color: CanvasText; background: Canvas; }
+.candidate-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  gap: var(--space-2);
+  color: inherit;
+  border-radius: var(--radius-ctl-md);
+  padding: var(--space-1_5) var(--space-2);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.candidate-card button:not(:disabled):hover { background: var(--ghost-hover-bg); }
+.candidate-card button:disabled { opacity: .55; cursor: default; }
+.candidate-card svg { flex-shrink: 0; }
+.candidate-card :is(small, .candidate-hints, .candidate-playback, [role=alert]) {
+  color: var(--agent-text-2, var(--text-2));
+  font-size: var(--fs-daw-sm);
+}
+.candidate-card [role=alert] { color: var(--sig-danger); }
+.candidate-heading, .candidate-playback, .candidate-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.candidate-heading { justify-content: space-between; }
+.candidate-heading strong { font-weight: var(--fw-medium); }
+.candidate-heading small { display: block; }
+.candidate-heading button { flex-shrink: 0; }
+.candidate-versions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+.candidate-versions button {
+  justify-content: flex-start;
+  text-align: start;
+  border: var(--border-hairline) solid transparent;
+}
+.candidate-versions button small {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.candidate-versions button svg { color: var(--agent-text-2, var(--text-2)); }
+.candidate-versions button[aria-pressed=true],
+.candidate-versions button[aria-pressed=true]:not(:disabled):hover {
+  background: var(--accent-tint-2);
+  border-color: var(--accent-border);
+  color: color-mix(in srgb, var(--accent) 45%, var(--agent-text-1, var(--text-1)));
+  font-weight: var(--fw-medium);
+}
+.candidate-versions button[aria-pressed=true] svg { color: var(--accent); }
+.candidate-playback { font-variant-numeric: tabular-nums; }
+.candidate-playback input.sleek-range { flex: 1; min-width: 0; width: 0; --slider-h-min: 0px; }
+.candidate-actions { flex-wrap: wrap; }
+.candidate-actions button, .candidate-card > button {
+  border: var(--border-hairline) solid var(--inner-card-border);
+}
+.candidate-card button.candidate-use { color: var(--accent-fg); background: var(--accent); }
+.candidate-card button.candidate-use:not(:disabled):hover { background: var(--accent-hover); }
+.candidate-actions:empty, .candidate-hints:empty { display: none; }
+.candidate-opinion {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-1_5);
+  grid-template-columns: minmax(0, 1fr);
+  border-top: var(--border-hairline) solid var(--inner-card-border);
+  padding-top: var(--space-2);
+}
+.opinion-header, .opinion-controls, .opinion-controls > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.opinion-header { justify-content: space-between; }
+.opinion-header strong { font-weight: var(--fw-medium); }
+.opinion-header button { flex: none; padding: var(--space-1); }
+.opinion-input {
+  display: block;
+  position: relative;
+  padding: var(--space-2) var(--space-2_5);
+  background: var(--surface-well);
+  color: var(--agent-text-1, var(--text-1));
+  border: var(--border-hairline) solid var(--inner-card-border);
+  border-radius: var(--radius-ctl-md);
+  outline: none;
+  line-height: 1.7;
+  min-height: 6.5em;
+  max-height: 16em;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  cursor: text;
+}
+.opinion-input:focus { border-color: var(--accent); }
+.opinion-input[data-empty=true]::before {
+  position: absolute;
+  inset-inline: var(--space-2_5);
+  content: attr(data-placeholder);
+  pointer-events: none;
+  color: var(--agent-text-3, var(--text-3));
+}
+.opinion-input::after { content: "\200B"; }
+.opinion-mark {
+  display: inline-flex;
+  vertical-align: middle;
+  max-width: 100%;
+  margin: 0 var(--space-0_5);
+  background: var(--accent-tint-2);
+  color: color-mix(in srgb, var(--accent) 60%, var(--agent-text-1, var(--text-1)));
+  border-radius: var(--radius-ctl-sm);
+  font-size: var(--fs-daw-sm);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.opinion-mark button { padding: var(--space-0_5) var(--space-1); gap: var(--space-1); white-space: nowrap; }
+.opinion-mark button span { max-width: 6em; text-overflow: ellipsis; overflow: hidden; }
+.opinion-mark button + button { flex-shrink: 0; padding-inline-start: 0; }
+.opinion-controls { flex-wrap: wrap; }
+.opinion-controls > div { margin-inline-start: auto; }
+.opinion-controls button { gap: var(--space-1); }
+.opinion-controls .opinion-insert {
+  font-size: var(--fs-daw-sm);
+  color: var(--agent-text-2, var(--text-2));
+  padding-inline: var(--space-1);
+}

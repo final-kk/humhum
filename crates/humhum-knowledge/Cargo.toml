@@ -1,0 +1,24 @@
+[package]
+name = "humhum-knowledge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+humhum-schema.workspace = true
+humhum-paths.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true
+rusqlite = { version = "0.44", features = ["bundled"] }
+ort.workspace = true
+humhum-onnx.workspace = true
+tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"] }
+semver = "1"
+zip = { version = "7.4", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+clap.workspace = true
+tempfile = "3"

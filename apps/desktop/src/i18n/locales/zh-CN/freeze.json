@@ -1,0 +1,15 @@
+{
+  "changed": "源已更改",
+  "outputs_other": "{{count}} 个输出",
+  "loading": "正在读取冻结状态…",
+  "empty": "当前轨道暂无可冻结输出。",
+  "plugin": "插件输出",
+  "bus": "{{plugin}} · 输出 {{bus}}",
+  "frozen": "已冻结",
+  "refreeze": "重新冻结",
+  "freeze": "冻结",
+  "unfreeze": "解冻",
+  "unfreezeAll": "全部解冻",
+  "freezeAll": "冻结全部输出",
+  "busy": "正在处理冻结状态…"
+}

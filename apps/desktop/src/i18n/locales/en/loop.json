@@ -1,0 +1,21 @@
+{
+  "clip": "Set to selected clip",
+  "project": "Set to entire project",
+  "clear": "Clear loop range",
+  "invalid": "Enter a whole bar number ≥ 1 and a beat ≥ 1",
+  "order": "The loop end must be after the start",
+  "range": "Loop range {{range}} · Click to edit start and end",
+  "set": "Set loop range",
+  "title": "Loop range",
+  "failed": "Couldn’t set loop range",
+  "recording": "You can’t change the loop range while recording.",
+  "start": "Start (bar : beat)",
+  "startBar": "Loop start bar",
+  "startBeat": "Loop start beat",
+  "end": "End (bar : beat)",
+  "endBar": "Loop end bar",
+  "endBeat": "Loop end beat",
+  "duration_one": "({{count}} beat)",
+  "duration_other": "({{count}} beats)",
+  "applying": "Applying…"
+}

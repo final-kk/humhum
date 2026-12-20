@@ -1,0 +1,15 @@
+{
+  "invalid": "附件为空或超过 2 GiB。",
+  "attachment": "附件",
+  "failed": "附件传输未完成。",
+  "remove": "移除{{name}}",
+  "duration": "{{model}} · {{seconds}} 秒",
+  "waveform": "生成音频波形",
+  "play": "播放生成的音频",
+  "loading": "正在读取",
+  "continue": "接续此版本",
+  "inserting": "正在插入",
+  "cursor": "插入到当前光标",
+  "insert": "插入工程",
+  "inserted": "已插入工程 · r{{revision}} · 可撤销"
+}

@@ -1,0 +1,91 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/humhum-paths",
+    "crates/humhum-schema",
+    "crates/humhum-music",
+    "crates/humhum-lab",
+    "crates/humhum-composition",
+    "crates/humhum-state",
+    "crates/humhum-compiler",
+    "crates/humhum-dsp",
+    "crates/humhum-worker-ipc",
+    "crates/humhum-audio",
+    "crates/humhum-api",
+    "crates/humhum-edit",
+    "crates/humhum-daemon",
+    "crates/humhum-mcp",
+    "crates/humhum-vocal",
+    "crates/humhum-knowledge",
+    "crates/humhum-onnx",
+    "examples/vst3-adapter",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# Serialization & Schema
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+toml = "1"
+schemars = { version = "1", features = ["uuid1"] }
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+thiserror = "2"
+base64 = "0.22"
+
+# Audio & Lock-Free Concurrency
+cpal = "0.18"
+rtrb = "0.4"
+arc-swap = "1"
+rustfft = "6"
+hound = "3.5"
+
+# Async, gRPC & CLI
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync", "net"] }
+tonic = "0.14"
+tonic-prost = "0.14"
+tonic-prost-build = "0.14"
+prost = "0.14"
+protoc-bin-vendored = "3"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Tauri
+tauri = "2"
+tauri-build = "2"
+
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic", "api-31"] }
+
+# Internal crates
+humhum-onnx = { path = "crates/humhum-onnx" }
+humhum-paths = { path = "crates/humhum-paths" }
+humhum-composition = { path = "crates/humhum-composition" }
+humhum-lab = { path = "crates/humhum-lab" }
+humhum-music = { path = "crates/humhum-music" }
+humhum-schema = { path = "crates/humhum-schema" }
+humhum-knowledge = { path = "crates/humhum-knowledge" }
+humhum-state = { path = "crates/humhum-state" }
+humhum-compiler = { path = "crates/humhum-compiler" }
+humhum-dsp = { path = "crates/humhum-dsp" }
+humhum-worker-ipc = { path = "crates/humhum-worker-ipc" }
+humhum-audio = { path = "crates/humhum-audio" }
+humhum-api = { path = "crates/humhum-api" }
+humhum-edit = { path = "crates/humhum-edit" }
+humhum-daemon = { path = "crates/humhum-daemon" }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_JobObjects",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }

@@ -1,0 +1,20 @@
+{
+  "running": "执行中",
+  "complete": "已完成",
+  "interrupted": "已中断",
+  "view": "查看执行记录 · ",
+  "steps_other": "{{count}} 步",
+  "estimate": "本轮估算",
+  "io": "主模型输入 / 输出",
+  "cached": "缓存命中",
+  "speed": "最近生成速度（估算）",
+  "latency": "首字 / 本轮重试",
+  "wait": "等待本步完成",
+  "pause": "本步后暂停",
+  "branch": "分支近期操作 · 已确认 {{completed}} · 失败 {{failed}} · 待核对 {{pending}}",
+  "pending": "待核对",
+  "confirmed": "已确认",
+  "receipt": "查看回执",
+  "actions": "操作回执",
+  "noReceipt": "此调用没有单独回执，请在对应脚本和版本历史中核对。"
+}

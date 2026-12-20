@@ -1,0 +1,19 @@
+[
+  {"id":"spore","name":"SPORE","voice_type":"androgynous","languages":["en"],"recorded_languages":["en"],"monolingual":true,"release_url":"https://github.com/knoxstation/SPORE/releases","terms_url":"https://github.com/knoxstation/SPORE/blob/main/TOS.md"},
+  {"id":"tiger","name":"TIGER","voice_type":"male","languages":["en","ja","zh","es","fr","it","pt"],"release_url":"https://github.com/spicytigermeat/tiger_diffsinger/releases","terms_url":"https://tigermeat.xyz/cast/tiger/"},
+  {"id":"peiton","name":"Peiton DS","voice_type":"male","languages":["en"],"release_url":"https://nebulameadow.com/","terms_url":"https://nebm.gumroad.com/l/vvhyg"},
+  {"id":"aotsuki-hayate","name":"蒼月ハヤテ","voice_type":"male","languages":["ja"],"recorded_languages":["ja"],"release_url":"https://booth.pm/ja/items/8668586"},
+  {"id":"shion-makoto-jp","name":"詩音マコト JP","languages":["ja"],"monolingual":true,"release_url":"https://booth.pm/en/items/7684134"},
+  {"id":"ruko","name":"欲音ルコ♀","voice_type":"female","languages":["ja"],"recorded_languages":["ja"],"monolingual":true,"release_url":"https://long-sleeper.net/index.php?id=45"},
+  {"id":"koshirazu","name":"コシラズ","languages":["ja"],"release_url":"https://booth.pm/en/items/6428605"},
+  {"id":"yoko","name":"謡子 / Yoko","voice_type":"female","languages":["ja","zh"],"recorded_languages":["ja"],"release_url":"https://github.com/BaiShuoQwQ/DiffSinger_VoiceBanks_release/releases/tag/Yoko_V2.0"},
+  {"id":"ria","name":"狸安 / Ria","languages":["zh","ja","zh-yue"],"recorded_languages":["zh","ja","zh-yue"],"release_url":"https://github.com/RibosomeK/RiaDiffSinger/releases/tag/v0.4-tpse"},
+  {"id":"ji","name":"齑","languages":["zh","ja"],"release_url":"https://github.com/BaiShuoQwQ/DiffSinger_VoiceBanks_release/releases/tag/ji_V1.0"},
+  {"id":"yamine-renri","name":"闇音レンリ","voice_type":"female","languages":["ja","zh","en","zh-yue"],"recorded_languages":["ja"],"release_url":"https://github.com/colstone/Yamine_Renri_DiffSinger/blob/main/README_EN.md"},
+  {"id":"rewi","name":"レウィ","voice_type":"female","languages":["ja","zh","en","ko","ru","fr"],"release_url":"https://motoys2-utau.akira00utau.workers.dev/download/"},
+  {"id":"yousa","name":"泠鸢 yousa","voice_type":"female","languages":["zh","ja","en"],"release_url":"https://github.com/yousa-ling-official-production/yousa-ling-diffsinger-v1"},
+  {"id":"kuro-boushuku","name":"黒昴宿","voice_type":"male","languages":["ja","zh","en"],"release_url":"https://atsuya19960924.wixsite.com/akasubaru/%E8%A4%87%E8%A3%BD-utau-kuro-1"},
+  {"id":"ameko-kero","name":"Ameko Kero DS","voice_type":"male","languages":["en","ja","zh","fr","ko","es","it","de","ru","pl","th","pt"],"release_url":"https://hoodypprojectameko.carrd.co/"},
+  {"id":"nangong-yan-yu","name":"南宫颜·羽","voice_type":"variable","languages":["zh","en","ja","id"],"recorded_languages":["zh","en"],"release_url":"https://cylnanangong.wixsite.com/ngyy/en"},
+  {"id":"liee","name":"LIEE · Immortal Idol","voice_type":"androgynous","languages":["en","ja","zh","es","fr","pl","fil"],"recorded_languages":["en","ja"],"release_url":"https://github.com/julieraptor/DIFFSINGER-LIEE-Immortal-Idol/releases"}
+]

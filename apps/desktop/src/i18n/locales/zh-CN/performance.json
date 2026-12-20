@@ -1,0 +1,21 @@
+{
+  "browser": "浏览器预览无法读取系统性能",
+  "hint": "系统 CPU · 物理内存使用率 · 最近一秒 DSP 采样峰值和新增中断 · 打开性能监视器",
+  "xruns": "中断 ",
+  "incomplete": "部分进程无法读取，内存与 I/O 汇总可能偏低。",
+  "waiting": "等待系统采样…",
+  "memory": "内存",
+  "peak": "DSP 峰值",
+  "minutes": " 分钟",
+  "project": "本次工程（最多 4 小时）",
+  "stats": "DSP 平均 {{average}} · P99 {{percentile}}　中断 +{{delta}} / 累计 {{total}}",
+  "chart": "性能曲线",
+  "chartHint": "虚线为 100% 周期预算，红线为新增中断。DSP 统计基于收到的遥测采样，操作同时发生不代表因果。",
+  "block": "{{frames}} 帧 · {{rate}} Hz · PDC {{pdc}} 采样 · 每块 {{budget}}",
+  "capacity": "ms　可用 {{free}} / {{total}}　已提交 {{committed}} /",
+  "group": "{{limit}}　进程组私有 {{privateBytes}}　进程组 I/O {{io}}/s",
+  "events": "操作和异常",
+  "delta": "中断 +{{total}} ",
+  "peakValue": "峰值 {{peak}}",
+  "private": "进程私有内存 · 当前"
+}

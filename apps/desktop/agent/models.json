@@ -1,0 +1,524 @@
+{
+  "schema": 1,
+  "facts": [
+    {
+      "slug": "gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "persistentReasoning": true,
+      "spec": {
+        "protocol": "responses",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": true,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1050000,
+          "maxInput": 922000,
+          "maxOutput": 128000,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        }
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "slug": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "spec": {
+        "protocol": "gemini",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": true,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1048576,
+          "maxInput": 1048576,
+          "maxOutput": 65536,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh"
+        }
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "slug": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "spec": {
+        "protocol": "gemini",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": true,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1048576,
+          "maxInput": 1048576,
+          "maxOutput": 65536,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh"
+        }
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-neon",
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "slug": "gemini-4-argon",
+      "label": "Gemini 4 Argon",
+      "spec": {
+        "protocol": "gemini",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": true,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1048576,
+          "maxInput": 1048576,
+          "maxOutput": 32768,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-argon",
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "spec": {
+        "protocol": "gemini",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": true,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1048576,
+          "maxInput": 1048576,
+          "maxOutput": 65536,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        }
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "slug": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "spec": {
+        "protocol": "responses",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": false,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1050000,
+          "maxInput": 922000,
+          "maxOutput": 128000,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh"
+        }
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "spec": {
+        "protocol": "responses",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": false,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1050000,
+          "maxInput": 922000,
+          "maxOutput": 128000,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh"
+        }
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "spec": {
+        "protocol": "responses",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": false,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1050000,
+          "maxInput": 922000,
+          "maxOutput": 128000,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh"
+        }
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "gpt-6-luna",
+      "label": "GPT-6 Luna",
+      "spec": {
+        "protocol": "responses",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": false,
+        "nativeSearch": true,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1050000,
+          "maxInput": 922000,
+          "maxOutput": 128000,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh"
+        }
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "gemini-3.8-flash-tts",
+      "label": "Gemini 3.8 Flash TTS",
+      "spec": {
+        "protocol": "gemini_tts",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": true,
+        "voice": "Kore",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {}
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/models/gemini-3.8-flash-tts",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "gpt-4o-mini-tts",
+      "label": "GPT-4o mini TTS",
+      "spec": {
+        "protocol": "openai_speech",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": true,
+        "voice": "coral",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {}
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-4o-mini-tts",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "tts-1",
+      "label": "OpenAI TTS-1",
+      "spec": {
+        "protocol": "openai_speech",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "alloy",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {}
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/models/tts-1",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "tts-1-hd",
+      "label": "OpenAI TTS-1 HD",
+      "spec": {
+        "protocol": "openai_speech",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "alloy",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {}
+      },
+      "sourceUrl": "https://developers.openai.com/api/docs/models/tts-1-hd",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "gemini-decision-2",
+      "label": "Gemini Decision 2",
+      "spec": {
+        "protocol": "gemini_decisions",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {}
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/decisions-api",
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "slug": "lyria-4",
+      "label": "Lyria 4",
+      "spec": {
+        "protocol": "lyria",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {},
+        "music": {
+          "continuation": true,
+          "wavOutput": true,
+          "maxSeconds": 307,
+          "referenceAudio": {
+            "minSeconds": 3,
+            "maxSeconds": 307,
+            "instrumentalOnly": true
+          }
+        }
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/music-generation",
+      "verifiedOn": "2026-12-16"
+    },
+    {
+      "slug": "lyria-3-clip-preview",
+      "label": "Lyria 3 Clip Preview",
+      "spec": {
+        "protocol": "lyria",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {},
+        "music": {
+          "continuation": false,
+          "wavOutput": false,
+          "maxSeconds": 30
+        }
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/models/lyria-3-clip-preview",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "lyria-3.5",
+      "label": "Lyria 3.5",
+      "spec": {
+        "protocol": "lyria",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {},
+        "music": {
+          "continuation": false,
+          "wavOutput": true,
+          "maxSeconds": 180
+        }
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/models/lyria-3.5",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "lyria-3-pro-preview",
+      "label": "Lyria 3 Pro Preview",
+      "spec": {
+        "protocol": "lyria",
+        "tools": false,
+        "streaming": false,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "",
+        "context": null,
+        "reasoning": "default",
+        "reasoningMap": {}
+      },
+      "sourceUrl": "https://aistudio.google.com/docs/models/lyria-3-pro-preview",
+      "verifiedOn": "2026-11-28"
+    },
+    {
+      "slug": "deepseek-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "spec": {
+        "protocol": "deepseek",
+        "tools": true,
+        "streaming": true,
+        "images": true,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1048576,
+          "maxInput": 1048576,
+          "maxOutput": 393216,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        }
+      },
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "verifiedOn": "2026-12-12"
+    },
+    {
+      "slug": "deepseek-v4-pro",
+      "label": "DeepSeek V4 Pro",
+      "spec": {
+        "protocol": "deepseek",
+        "tools": true,
+        "streaming": true,
+        "images": false,
+        "audioInput": false,
+        "nativeSearch": false,
+        "directions": false,
+        "voice": "",
+        "context": {
+          "contextWindow": 1048576,
+          "maxInput": 1048576,
+          "maxOutput": 393216,
+          "outputReserve": 16384,
+          "budget": null
+        },
+        "reasoning": "default",
+        "reasoningMap": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        }
+      },
+      "sourceUrl": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "verifiedOn": "2026-12-12"
+    }
+  ]
+}
